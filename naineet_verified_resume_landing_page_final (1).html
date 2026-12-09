@@ -1,2640 +1,1783 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Naineet digitally signed verified resumes, resume tracking and verified candidate profiles for recruiters.">
-
-<title>Naineet | Digitally Signed Verified Resume</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --navy: #111638;
-    --navy-light: #1c2551;
-    --ink: #20264b;
-    --muted: #707995;
-    --blue: #4d55f5;
-    --purple: #8649f4;
-    --green: #119b70;
-    --border: #e6e9f5;
-    --surface: #ffffff;
-    --background: #f8f9ff;
-    --shadow: 0 20px 60px rgba(35, 43, 100, .09);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-body {
-    font-family: "DM Sans", sans-serif;
-    color: var(--ink);
-    line-height: 1.6;
-    background: white;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-.container {
-    width: min(1160px, calc(100% - 40px));
-    margin: auto;
-}
-
-section {
-    padding: 85px 0;
-}
-
-.section-heading {
-    max-width: 720px;
-    text-align: center;
-    margin: 0 auto 42px;
-}
-
-.kicker {
-    display: inline-block;
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 13px;
-}
-
-.heading {
-    font-family: Manrope, sans-serif;
-    font-size: clamp(29px, 4vw, 43px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-    color: var(--navy);
-    margin-bottom: 15px;
-}
-
-.description {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.gradient-text {
-    background: linear-gradient(100deg, #4554f5, #8a43f4);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 45px;
-    padding: 12px 19px;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform .25s, box-shadow .25s, background .25s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-}
-
-.btn-primary {
-    background: linear-gradient(110deg, var(--blue), var(--purple));
-    color: white;
-    box-shadow: 0 10px 25px rgba(85, 78, 241, .23);
-}
-
-.btn-primary:hover {
-    box-shadow: 0 15px 35px rgba(85, 78, 241, .32);
-}
-
-.btn-outline {
-    color: var(--navy);
-    background: white;
-    border-color: #dce0f2;
-}
-
-.btn-dark {
-    color: white;
-    background: var(--navy);
-}
-
-.btn-dark:hover {
-    box-shadow: 0 12px 25px rgba(17, 22, 56, .2);
-}
-
-/* TOP ANNOUNCEMENT */
-
-.top-strip {
-    padding: 8px 15px;
-    text-align: center;
-    color: #e5e9ff;
-    background: var(--navy);
-    font-size: 10px;
-    letter-spacing: .3px;
-}
-
-.top-strip strong {
-    color: #aeb6ff;
-}
-
-/* NAVIGATION */
-
-.site-header {
-    height: 76px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, .93);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(18px);
-}
-
-.navbar {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.brand-symbol {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    color: white;
-    background: linear-gradient(140deg, #4855f4, #8748f3);
-    box-shadow: 0 8px 20px #514df02b;
-    font: 800 23px Manrope;
-}
-
-.brand-name {
-    font: 800 22px Manrope;
-    letter-spacing: -1px;
-    color: var(--navy);
-    line-height: 1.1;
-}
-
-.brand-caption {
-    display: block;
-    margin-top: 5px;
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    color: #8189a4;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.nav-links a {
-    color: #59617c;
-    font-size: 11px;
-    font-weight: 700;
-    transition: color .2s;
-}
-
-.nav-links a:hover {
-    color: var(--blue);
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-actions .btn {
-    min-height: 42px;
-    padding: 10px 14px;
-    white-space: nowrap;
-}
-
-.menu-toggle {
-    display: none;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 11px;
-    font-size: 21px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 72px 0 76px;
-    background:
-        radial-gradient(ellipse at 82% 12%, #e6e6ff 0, transparent 34%),
-        radial-gradient(ellipse at 5% 85%, #e5f5ff 0, transparent 37%),
-        linear-gradient(115deg, #f8fbff, #fff 55%, #f7f4ff);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border: 1px solid #b9bfff3b;
-    border-radius: 50%;
-    right: -170px;
-    top: -140px;
-}
-
-.hero-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: .95fr 1.05fr;
-    align-items: center;
-    gap: 48px;
-}
-
-.hero-copy {
-    min-width: 0;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 13px;
-    border-radius: 30px;
-    background: #e9edff;
-    color: #404de2;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.eyebrow-icon {
-    width: 21px;
-    height: 21px;
-    display: grid;
-    place-items: center;
-    color: white;
-    background: var(--blue);
-    border-radius: 7px;
-}
-
-.hero h1 {
-    margin: 23px 0 18px;
-    color: var(--navy);
-    font: 800 clamp(42px, 5.2vw, 65px)/1.08 Manrope;
-    letter-spacing: -3px;
-}
-
-.hero-description {
-    max-width: 475px;
-    color: #5c6581;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 11px;
-    flex-wrap: wrap;
-    margin: 26px 0 22px;
-}
-
-.hero-proof {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.proof-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #636c87;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.proof-check {
-    display: grid;
-    place-items: center;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background: #e2f9ef;
-    color: var(--green);
-    font-size: 10px;
-}
-
-/* RESUME MOCKUP */
-
-.resume-area {
-    position: relative;
-    min-width: 0;
-    padding: 10px 12px 22px;
-}
-
-.resume-window {
-    overflow: hidden;
-    border: 1px solid #dfe3fa;
-    border-radius: 23px;
-    background: rgba(255,255,255,.88);
-    box-shadow: 0 28px 75px rgba(39, 42, 110, .15);
-    transition: transform .35s, box-shadow .35s;
-}
-
-.resume-window:hover {
-    transform: translateY(-6px) rotate(.2deg);
-    box-shadow: 0 35px 85px rgba(39, 42, 110, .2);
-}
-
-.resume-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 17px;
-    border-bottom: 1px solid #edf0fa;
-    color: #737d9b;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .6px;
-    text-transform: uppercase;
-}
-
-.pdf-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #d84b61;
-}
-
-.resume-document {
-    position: relative;
-    min-height: 405px;
-    margin: 13px;
-    padding: 22px 23px 20px;
-    overflow: hidden;
-    border: 1px solid #e7e9f1;
-    background: linear-gradient(#fff, #fdfdff);
-    box-shadow: 0 4px 15px #242c5108;
-}
-
-.document-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #202342;
-}
-
-.document-initials {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    border-radius: 50%;
-    color: #fff;
-    background: linear-gradient(140deg, #4b55e9, #8b4ef3);
-    font: 800 15px Manrope;
-}
-
-.document-person {
-    min-width: 0;
-    flex: 1;
-}
-
-.document-person h2 {
-    font: 800 17px Manrope;
-    letter-spacing: -.4px;
-    color: #202344;
-}
-
-.document-person p {
-    margin-top: 3px;
-    color: #707894;
-    font-size: 9px;
-}
-
-.document-seal {
-    display: grid;
-    place-items: center;
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    border: 2px solid #149a70;
-    border-radius: 50%;
-    color: #149a70;
-    font-size: 21px;
-    transform: rotate(-9deg);
-}
-
-.document-verified {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 15px 0 18px;
-    padding: 10px 11px;
-    border: 1px solid #bdebd7;
-    border-radius: 8px;
-    background: linear-gradient(100deg, #eafff5, #f5fff9);
-}
-
-.document-verified-icon {
-    display: grid;
-    place-items: center;
-    width: 27px;
-    height: 27px;
-    flex: 0 0 27px;
-    color: white;
-    background: #119b70;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 900;
-}
-
-.document-verified strong {
-    display: block;
-    color: #087b59;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.document-verified small {
-    display: block;
-    margin-top: 2px;
-    color: #668879;
-    font-size: 8px;
-}
-
-.document-section {
-    margin-top: 15px;
-}
-
-.document-section h3 {
-    padding-bottom: 5px;
-    margin-bottom: 7px;
-    border-bottom: 1px solid #d7dbe5;
-    color: #30344d;
-    font: 800 10px Manrope;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-}
-
-.document-section p,
-.document-section li {
-    color: #626b80;
-    font-size: 9px;
-    line-height: 1.7;
-}
-
-.document-section ul {
-    padding-left: 15px;
-}
-
-.document-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.document-skills span {
-    padding: 5px 8px;
-    border: 1px solid #e0e5fb;
-    border-radius: 5px;
-    color: #4a53be;
-    background: #f2f4ff;
-    font-size: 8px;
-    font-weight: 700;
-}
-
-.resume-stamp {
-    position: absolute;
-    right: 13px;
-    bottom: 13px;
-    padding: 7px 10px;
-    border: 1px solid #b7e9d4;
-    border-radius: 5px;
-    color: #11815e;
-    background: #f0fff8;
-    font-size: 8px;
-    font-weight: 900;
-    transform: rotate(-4deg);
-}
-
-.floating-verification {
-    position: absolute;
-    z-index: 2;
-    left: -12px;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 15px;
-    border: 1px solid #d9f0e5;
-    border-radius: 14px;
-    background: white;
-    box-shadow: 0 14px 35px #182b5520;
-    animation: floatBadge 3.5s ease-in-out infinite;
-}
-
-.floating-check {
-    width: 35px;
-    height: 35px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px;
-    color: white;
-    background: linear-gradient(135deg, #14a878, #0a8d67);
-    font-size: 19px;
-    font-weight: 900;
-}
-
-.floating-verification strong {
-    display: block;
-    color: #087d59;
-    font-size: 10px;
-}
-
-.floating-verification small {
-    display: block;
-    margin-top: 3px;
-    color: #788b85;
-    font-size: 9px;
-}
-
-@keyframes floatBadge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-/* TRUST STRIP */
-
-.trust-strip {
-    border-bottom: 1px solid var(--border);
-    background: white;
-}
-
-.trust-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 22px 0;
-}
-
-.trust-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    padding: 8px 12px;
-    border-right: 1px solid #edf0f7;
-}
-
-.trust-item:last-child {
-    border-right: 0;
-}
-
-.trust-icon {
-    width: 39px;
-    height: 39px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    border-radius: 12px;
-    color: var(--blue);
-    background: #eff0ff;
-    font-size: 18px;
-}
-
-.trust-item strong {
-    display: block;
-    font: 800 13px Manrope;
-    color: var(--navy);
-}
-
-.trust-item small {
-    display: block;
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: 9px;
-}
-
-/* CANDIDATE AND RECRUITER CARDS */
-
-.audiences {
-    background: linear-gradient(180deg, #fafbff, #fff);
-}
-
-.audience-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 23px;
-}
-
-.audience-card {
-    position: relative;
-    overflow: hidden;
-    min-height: 335px;
-    padding: 30px;
-    border: 1px solid #e2e7ff;
-    border-radius: 23px;
-    background: linear-gradient(140deg, #edf4ff, #f7f7ff 68%, #fff);
-    transition: transform .3s, box-shadow .3s;
-}
-
-.audience-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-}
-
-.audience-card.recruiter {
-    border-color: #e8dcff;
-    background: linear-gradient(140deg, #f3edff, #f9f6ff 68%, #fff);
-}
-
-.audience-label {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 30px;
-    background: #dceaff;
-    color: #315dce;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .6px;
-}
-
-.recruiter .audience-label {
-    color: #7143c9;
-    background: #eadfff;
-}
-
-.audience-card h3 {
-    margin: 19px 0 14px;
-    font: 800 27px/1.2 Manrope;
-    letter-spacing: -.8px;
-    color: var(--navy);
-}
-
-.audience-card ul {
-    position: relative;
-    z-index: 2;
-    padding: 0;
-    margin: 0 0 20px;
-    list-style: none;
-}
-
-.audience-card li {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin: 10px 0;
-    color: #5c6580;
-    font-size: 11px;
-}
-
-.audience-card li::before {
-    content: "✓";
-    display: grid;
-    place-items: center;
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
-    border-radius: 50%;
-    color: white;
-    background: var(--blue);
-    font-size: 9px;
-    font-weight: 900;
-}
-
-.recruiter li::before {
-    background: var(--purple);
-}
-
-.audience-card .btn {
-    position: relative;
-    z-index: 2;
-}
-
-/* Decorative background illustration */
-
-.audience-art {
-    position: absolute;
-    width: 170px;
-    height: 210px;
-    right: 0;
-    bottom: 0;
-    opacity: .9;
-    pointer-events: none;
-}
-
-.art-person {
-    position: absolute;
-    width: 88px;
-    height: 125px;
-    right: 15px;
-    bottom: 0;
-    border-radius: 60px 60px 0 0;
-    background: linear-gradient(140deg, #a9b5ff, #5b5ed6);
-    opacity: .35;
-}
-
-.art-person::before {
-    content: "";
-    position: absolute;
-    width: 49px;
-    height: 49px;
-    top: -34px;
-    left: 19px;
-    border: 4px solid white;
-    border-radius: 50%;
-    background: #dfb79b;
-}
-
-.art-card {
-    position: absolute;
-    right: 0;
-    top: 17px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: white;
-    box-shadow: 0 10px 25px #1e285013;
-    color: #187a5e;
-    font-size: 9px;
-    font-weight: 800;
-}
-
-/* BENEFITS */
-
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.benefit-card {
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    background: white;
-    transition: transform .25s, box-shadow .25s, border-color .25s;
-}
-
-.benefit-card:hover {
-    transform: translateY(-5px);
-    border-color: #d5d8ff;
-    box-shadow: var(--shadow);
-}
-
-.benefit-icon {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    background: #eeefff;
-    color: var(--blue);
-    font-size: 21px;
-}
-
-.benefit-card:nth-child(2) .benefit-icon {
-    background: #e6fbf3;
-    color: var(--green);
-}
-
-.benefit-card:nth-child(3) .benefit-icon {
-    background: #fff3e5;
-    color: #d98a24;
-}
-
-.benefit-card h3 {
-    margin-bottom: 9px;
-    font: 800 15px Manrope;
-}
-
-.benefit-card p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-/* HOW IT WORKS */
-
-.process {
-    background: #f8f9ff;
-}
-
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.process-card {
-    position: relative;
-    padding: 23px 18px;
-    text-align: center;
-    border: 1px solid #e7e9f7;
-    border-radius: 16px;
-    background: white;
-    transition: transform .25s, box-shadow .25s;
-}
-
-.process-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-}
-
-.process-number {
-    position: absolute;
-    top: 12px;
-    right: 13px;
-    color: #b3b8d2;
-    font: 800 12px Manrope;
-}
-
-.process-icon {
-    width: 55px;
-    height: 55px;
-    display: grid;
-    place-items: center;
-    margin: 0 auto 18px;
-    border-radius: 17px;
-    color: var(--blue);
-    background: #eceeff;
-    font-size: 23px;
-}
-
-.process-card h3 {
-    margin-bottom: 8px;
-    font: 800 13px Manrope;
-}
-
-.process-card p {
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.9;
-}
-
-/* RESUME TRACKING */
-
-.tracking-section {
-    position: relative;
-    overflow: hidden;
-    padding: 78px 0;
-    background: #f8f9ff;
-}
-
-.tracking-panel {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 50px;
-    padding: 52px 50px;
-    border: 1px solid #293363;
-    border-radius: 27px;
-    background:
-        radial-gradient(ellipse at 90% 5%, #3c477c66, transparent 36%),
-        linear-gradient(125deg, #111936, #151d40 70%, #1b204d);
-    box-shadow: 0 30px 75px #151a3b20;
-}
-
-.tracking-panel::before {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    top: -180px;
-    right: -60px;
-    border: 1px solid #ffffff14;
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.tracking-copy {
-    position: relative;
-    z-index: 1;
-}
-
-.tracking-copy .kicker {
-    color: #aab6ff;
-}
-
-.tracking-copy h2 {
-    max-width: 480px;
-    margin-bottom: 18px;
-    color: white;
-    font: 800 clamp(29px, 3.5vw, 43px)/1.2 Manrope;
-    letter-spacing: -1.3px;
-}
-
-.tracking-copy > p {
-    max-width: 450px;
-    margin-bottom: 16px;
-    color: #c0c9e5;
-    font-size: 12px;
-    line-height: 2;
-}
-
-.tracking-features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 23px;
-}
-
-.tracking-feature {
-    padding: 7px 10px;
-    border: 1px solid #ffffff1e;
-    border-radius: 8px;
-    background: #ffffff09;
-    color: #e1e7ff;
-    font-size: 9px;
-}
-
-.tracking-form {
-    position: relative;
-    z-index: 1;
-    padding: 29px;
-    border: 1px solid #e8ebf7;
-    border-radius: 19px;
-    background: white;
-    box-shadow: 0 18px 50px #080d291b;
-    transition: transform .3s, box-shadow .3s;
-}
-
-.tracking-form:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 25px 60px #080d2926;
-}
-
-.form-heading {
-    margin-bottom: 5px;
-    color: var(--navy);
-    font: 800 19px Manrope;
-    letter-spacing: -.5px;
-}
-
-.form-description {
-    margin-bottom: 23px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.tracking-form label {
-    display: block;
-    margin-bottom: 8px;
-    color: #313957;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.input-wrap {
-    position: relative;
-    margin-bottom: 13px;
-}
-
-.input-icon {
-    position: absolute;
-    top: 50%;
-    left: 13px;
-    transform: translateY(-50%);
-    color: #8a91ab;
-    font-size: 15px;
-    pointer-events: none;
-}
-
-.tracking-form input {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 13px 12px 38px;
-    border: 1px solid #dfe3f1;
-    border-radius: 10px;
-    outline: none;
-    background: #fafbff;
-    color: var(--navy);
-    font-size: 12px;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-.tracking-form input:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 4px #4d55f516;
-    background: white;
-}
-
-.tracking-submit {
-    width: 100%;
-    min-height: 48px;
-    border: 0;
-    border-radius: 10px;
-    color: white;
-    background: linear-gradient(110deg, var(--blue), var(--purple));
-    box-shadow: 0 9px 20px #5950ed28;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s;
-}
-
-.tracking-submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 13px 25px #5950ed40;
-}
-
-.form-message {
-    display: none;
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.form-message.error {
-    display: block;
-    color: #b4233b;
-    background: #fff0f2;
-    border: 1px solid #ffd7de;
-}
-
-.form-message.info {
-    display: block;
-    color: #3653ae;
-    background: #eff3ff;
-    border: 1px solid #dbe4ff;
-}
-
-.form-note {
-    margin-top: 15px;
-    text-align: center;
-    color: #8a91a8;
-    font-size: 9px;
-    line-height: 1.7;
-}
-
-/* WHY NAINEET */
-
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.why-card {
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    background: white;
-    transition: transform .25s, box-shadow .25s;
-}
-
-.why-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-}
-
-.why-card h3 {
-    margin: 13px 0 9px;
-    font: 800 14px Manrope;
-}
-
-.why-card p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-/* FAQ */
-
-.faq-layout {
-    display: grid;
-    grid-template-columns: .75fr 1.25fr;
-    gap: 50px;
-    align-items: start;
-}
-
-.faq-list {
-    border-top: 1px solid var(--border);
-}
-
-.faq-item {
-    border-bottom: 1px solid var(--border);
-}
-
-.faq-question {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    width: 100%;
-    padding: 19px 0;
-    border: 0;
-    background: transparent;
-    text-align: left;
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.faq-plus {
-    color: var(--blue);
-    font-size: 21px;
-    transition: transform .2s;
-}
-
-.faq-answer {
-    display: none;
-    padding: 0 20px 19px 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-.faq-item.open .faq-answer {
-    display: block;
-}
-
-.faq-item.open .faq-plus {
-    transform: rotate(45deg);
-}
-
-/* FINAL CTA */
-
-.final-cta {
-    padding: 0 0 80px;
-}
-
-.cta-box {
-    position: relative;
-    overflow: hidden;
-    padding: 55px 25px;
-    border: 1px solid #252d65;
-    border-radius: 25px;
-    text-align: center;
-    color: white;
-    background:
-        radial-gradient(ellipse at 50% 0, #39439b, transparent 58%),
-        linear-gradient(120deg, #111638, #1a1c4e);
-}
-
-.cta-box h2 {
-    margin-bottom: 14px;
-    font: 800 clamp(29px, 4vw, 43px)/1.2 Manrope;
-    letter-spacing: -1.3px;
-}
-
-.cta-box p {
-    max-width: 590px;
-    margin: 0 auto 24px;
-    color: #c6cce7;
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-/* FOOTER */
-
-.site-footer {
-    border-top: 1px solid var(--border);
-    background: #fbfcff;
-}
-
-.footer-main {
-    display: flex;
-    justify-content: space-between;
-    gap: 35px;
-    padding: 34px 0;
-}
-
-.footer-description {
-    max-width: 330px;
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.9;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 42px;
-}
-
-.footer-column strong {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--navy);
-    font-size: 11px;
-}
-
-.footer-column a {
-    display: block;
-    margin: 9px 0;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.footer-column a:hover {
-    color: var(--blue);
-}
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 15px 0;
-    border-top: 1px solid var(--border);
-    color: #8a91a7;
-    font-size: 9px;
-}
-
-/* ANIMATIONS */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .65s ease, transform .65s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@keyframes fadeInUp {
-    from {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naineet (naineet.in) — Digitally Signed Resumes &amp; Instant Credential Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Naineet SaaS palette: crisp #FFFFFF / #F5F7FB canvas, royal indigo, electric violet, emerald green, warm amber, and slate ink
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            saasCanvas: '#F5F7FB',
+            saasSurface: '#FFFFFF',
+            saasInk: '#0F172A',
+            saasMuted: '#475569',
+            saasSubtle: '#64748B',
+            indigoBrand: '#4F46E5',
+            indigoDeep: '#3730A3',
+            violetBrand: '#7C3AED',
+            emeraldBrand: '#10B981',
+            emeraldDeep: '#047857',
+            amberBrand: '#F59E0B',
+            amberDeep: '#B45309',
+          },
+          boxShadow: {
+            saas: '0 10px 30px -12px rgba(79, 70, 229, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+            saasHover: '0 20px 44px -14px rgba(79, 70, 229, 0.24), 0 8px 18px -6px rgba(124, 58, 237, 0.12)',
+            glowIndigo: '0 0 0 4px rgba(79, 70, 229, 0.14)',
+            glowEmerald: '0 0 0 4px rgba(16, 185, 129, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Staggered hero entrance */
+    @keyframes heroFadeUp {
+      0% {
         opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
+        transform: translateY(18px) scale(0.99);
+      }
+      100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+      }
     }
-}
 
-.hero-copy {
-    animation: fadeInUp .7s ease both;
-}
-
-.resume-area {
-    animation: fadeInUp .85s ease both;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1050px) {
-    .nav-links {
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 10px;
-    }
-
-    .nav-actions .btn {
-        padding: 10px 11px;
-        font-size: 10px;
-    }
-
-    .hero-grid {
-        gap: 25px;
-    }
-
-    .tracking-panel {
-        gap: 30px;
-        padding: 40px 32px;
-    }
-}
-
-@media (max-width: 800px) {
-    .container {
-        width: calc(100% - 32px);
-    }
-
-    .site-header {
-        height: 68px;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        padding: 14px 22px 20px;
-        background: white;
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 15px 30px #1a214510;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        padding: 13px 0;
-        border-bottom: 1px solid #f0f1f8;
-        font-size: 12px;
-    }
-
-    .nav-actions > .btn {
-        display: none;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .hero {
-        padding: 52px 0 60px;
-    }
-
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 42px;
-    }
-
-    .hero-copy {
-        max-width: 620px;
-    }
-
-    .hero h1 {
-        font-size: clamp(43px, 8vw, 60px);
-    }
-
-    .resume-area {
-        width: min(550px, 100%);
-        margin: auto;
-    }
-
-    .trust-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .trust-item {
-        justify-content: flex-start;
-        border-right: 0;
-        padding: 13px 10px;
-    }
-
-    .trust-item:nth-child(odd) {
-        border-right: 1px solid #edf0f7;
-    }
-
-    .trust-item:nth-child(-n+2) {
-        border-bottom: 1px solid #edf0f7;
-    }
-
-    .audience-grid,
-    .tracking-panel,
-    .faq-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .audience-card {
-        min-height: 325px;
-    }
-
-    .benefit-grid,
-    .why-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .process-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .tracking-panel {
-        gap: 30px;
-        padding: 35px 27px;
-    }
-
-    .tracking-copy h2 {
-        max-width: 550px;
-    }
-
-    .tracking-form {
-        width: 100%;
-        max-width: 530px;
-        margin: auto;
-    }
-
-    .faq-layout {
-        gap: 24px;
-    }
-
-    .footer-main {
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 480px) {
-    section {
-        padding: 62px 0;
-    }
-
-    .top-strip {
-        font-size: 9px;
-    }
-
-    .container {
-        width: calc(100% - 28px);
-    }
-
-    .brand-symbol {
-        width: 38px;
-        height: 38px;
-        font-size: 20px;
-    }
-
-    .brand-name {
-        font-size: 20px;
-    }
-
-    .brand-caption {
-        font-size: 7px;
-        letter-spacing: .9px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-        letter-spacing: -2px;
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .hero-actions .btn {
-        width: 100%;
-    }
-
-    .hero-proof {
-        gap: 9px;
-    }
-
-    .proof-item {
-        font-size: 9px;
-    }
-
-    .resume-area {
-        padding: 5px 5px 20px;
-    }
-
-    .resume-window {
-        border-radius: 17px;
-    }
-
-    .resume-toolbar {
-        padding: 12px;
-        font-size: 8px;
-    }
-
-    .resume-document {
-        min-height: 370px;
-        margin: 8px;
-        padding: 15px 13px;
-    }
-
-    .document-person h2 {
-        font-size: 13px;
-    }
-
-    .document-initials {
-        width: 36px;
-        height: 36px;
-        font-size: 12px;
-    }
-
-    .document-seal {
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
-    }
-
-    .document-verified {
-        gap: 6px;
-        padding: 8px;
-    }
-
-    .document-verified strong {
-        font-size: 8px;
-    }
-
-    .document-verified small {
-        font-size: 7px;
-    }
-
-    .document-section p,
-    .document-section li {
-        font-size: 8px;
-    }
-
-    .floating-verification {
-        left: 0;
-        padding: 9px 11px;
-    }
-
-    .floating-check {
-        width: 30px;
-        height: 30px;
-    }
-
-    .floating-verification strong {
-        font-size: 9px;
-    }
-
-    .floating-verification small {
-        font-size: 8px;
-    }
-
-    .trust-grid {
-        padding: 10px 0;
-    }
-
-    .trust-item {
-        gap: 8px;
-        padding: 12px 4px;
-    }
-
-    .trust-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 15px;
-    }
-
-    .trust-item strong {
-        font-size: 11px;
-    }
-
-    .trust-item small {
-        font-size: 8px;
-    }
-
-    .audience-card {
-        padding: 23px 20px;
-    }
-
-    .audience-card h3 {
-        font-size: 24px;
-    }
-
-    .audience-card ul {
-        max-width: 82%;
+    .hero-stagger {
+      opacity: 0;
+      animation: heroFadeUp 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .hero-delay-1 { animation-delay: 60ms; }
+    .hero-delay-2 { animation-delay: 140ms; }
+    .hero-delay-3 { animation-delay: 220ms; }
+    .hero-delay-4 { animation-delay: 300ms; }
 
-    .audience-card li {
-        font-size: 10px;
+    /* Gentle floating UI badges and preview card */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
-    .audience-art {
-        width: 135px;
-        opacity: .7;
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(0.8deg); }
     }
 
-    .benefit-grid,
-    .why-grid,
-    .process-grid {
-        grid-template-columns: 1fr;
+    .animate-float-card {
+      animation: floatSlow 6.5s ease-in-out infinite;
     }
 
-    .benefit-card,
-    .why-card {
-        padding: 22px;
+    .animate-float-badge {
+      animation: floatBadge 4.8s ease-in-out infinite;
     }
 
-    .tracking-section {
-        padding: 45px 0;
+    /* Animated verification scan shimmer */
+    @keyframes scanSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
     }
 
-    .tracking-panel {
-        padding: 28px 17px;
-        border-radius: 21px;
+    .scan-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: scanSweep 1.6s ease-in-out infinite;
     }
 
-    .tracking-copy h2 {
-        font-size: 30px;
+    /* Smooth card / tab reveal */
+    @keyframes tabPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.992); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .tracking-form {
-        padding: 21px 16px;
+    .tab-animate {
+      animation: tabPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .footer-links {
-        gap: 26px;
+    /* Scroll reveal choreography */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1), transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .footer-bottom {
-        flex-direction: column;
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .cta-box {
-        padding: 38px 17px;
+    /* Reduced / low-motion override toggle */
+    html.reduced-motion .hero-stagger,
+    html.reduced-motion .reveal-on-scroll,
+    html.reduced-motion .tab-animate,
+    html.reduced-motion .animate-float-card,
+    html.reduced-motion .animate-float-badge,
+    html.reduced-motion .scan-shimmer::after {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger,
+      .reveal-on-scroll,
+      .tab-animate,
+      .animate-float-card,
+      .animate-float-badge,
+      .scan-shimmer::after {
         animation: none !important;
         transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
-</style>
+  </style>
 </head>
+<body class="bg-saasCanvas text-saasInk font-sans antialiased selection:bg-indigoBrand/15 selection:text-indigoDeep overflow-x-hidden">
+  <!-- Subtle Ambient Top Glow -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 h-[440px] -z-10 overflow-hidden">
+    <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[920px] h-[360px] rounded-full bg-gradient-to-r from-indigoBrand/12 via-violetBrand/12 to-emeraldBrand/10 blur-3xl"></div>
+  </div>
 
-<body>
+  <!-- 1. Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-saasSurface/88 backdrop-blur-lg border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigoBrand rounded-xl py-1 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigoBrand via-violetBrand to-emeraldBrand text-white flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.2v5.8c0 4.9-3.2 9.2-7.5 11-4.3-1.8-7.5-6.1-7.5-11V6.2L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2l2.3 2.3 4.8-5" />
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-bold text-base tracking-tight text-saasInk">Naineet</span>
+          <span class="font-mono text-[10.5px] font-medium text-indigoBrand mt-0.5">naineet.in</span>
+        </div>
+      </a>
 
-<div class="top-strip">
-    A smarter way to present your professional credentials
-    &nbsp; · &nbsp;
-    <strong>Digitally Signed Verified Resume</strong>
-</div>
+      <!-- Section Navigation Links -->
+      <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-6 text-[13.5px] font-medium text-saasMuted">
+        <a href="#four-point-section" class="hover:text-indigoBrand transition-colors py-1">4-Point Verification</a>
+        <a href="#signed-lookup-section" class="hover:text-indigoBrand transition-colors py-1">Signed Resume</a>
+        <a href="#candidate-tracker-section" class="hover:text-indigoBrand transition-colors py-1">Candidate Tracker</a>
+        <a href="#recruiter-insights-section" class="hover:text-indigoBrand transition-colors py-1">Recruiter Insights</a>
+        <a href="#signed-lookup-section" class="hover:text-indigoBrand transition-colors py-1">Instant Lookup</a>
+      </nav>
 
-<header class="site-header">
-    <div class="container navbar">
+      <!-- Action Buttons & Motion Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="motionToggleBtn"
+          type="button"
+          onclick="toggleMotionMode()"
+          title="Toggle animation intensity"
+          aria-pressed="false"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-saasCanvas hover:bg-slate-200/70 text-saasMuted border border-slate-200 transition-colors cursor-pointer"
+        >
+          <span id="motionDot" class="w-2 h-2 rounded-full bg-emeraldBrand"></span>
+          <span id="motionLabel">Motion: Full</span>
+        </button>
 
-        <a class="brand" href="#home" aria-label="Naineet home">
-            <span class="brand-symbol">N</span>
-            <span>
-                <span class="brand-name">naineet</span>
-                <span class="brand-caption">TRUST &amp; VERIFICATION</span>
-            </span>
+        <a
+          href="#signed-lookup-section"
+          class="px-3 py-2 text-xs sm:text-[13px] font-semibold text-indigoDeep bg-indigoBrand/10 hover:bg-indigoBrand/15 rounded-xl transition-all duration-150"
+        >
+          Verify ID
         </a>
 
-        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#candidates">For Candidates</a>
-            <a href="#recruiters">For Recruiters</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#why-naineet">Why Naineet</a>
-            <a href="#track">Track Resume</a>
-        </nav>
-
-        <div class="nav-actions">
-            <a class="btn btn-outline" href="#track">Track Resume</a>
-            <a class="btn btn-dark" href="#track">View Verified Resume ↗</a>
-
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Open navigation"
-                aria-expanded="false">
-                ☰
-            </button>
-        </div>
-
+        <button
+          type="button"
+          onclick="focusDropZone()"
+          class="px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-white bg-gradient-to-r from-indigoBrand to-violetBrand hover:from-indigoDeep hover:to-violetBrand rounded-xl shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+        >
+          Submit Resume
+        </button>
+      </div>
     </div>
-</header>
 
-<main>
+    <!-- Compact Mobile/Tablet Section Strip -->
+    <div class="xl:hidden border-t border-slate-200/70 bg-saasSurface/95 px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-medium text-saasMuted">
+      <a href="#four-point-section" class="whitespace-nowrap hover:text-indigoBrand">4-Point Verification</a>
+      <a href="#signed-lookup-section" class="whitespace-nowrap hover:text-indigoBrand">Signed Resume</a>
+      <a href="#candidate-tracker-section" class="whitespace-nowrap hover:text-indigoBrand">Candidate Tracker</a>
+      <a href="#recruiter-insights-section" class="whitespace-nowrap hover:text-indigoBrand">Recruiter Insights</a>
+      <a href="#faq-section" class="whitespace-nowrap hover:text-indigoBrand">FAQ</a>
+    </div>
+  </header>
 
-<!-- HERO -->
-
-<section class="hero" id="home">
-    <div class="container hero-grid">
-
-        <div class="hero-copy">
-
-            <div class="eyebrow">
-                <span class="eyebrow-icon">✓</span>
-                Digitally Signed Resume Verification
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Headline, Interactive Drop/Check Zone, and Instant Lookup -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-stagger hero-delay-1 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-indigoBrand/10 via-violetBrand/10 to-emeraldBrand/10 border border-indigoBrand/20 text-xs font-semibold text-indigoDeep">
+              <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse"></span>
+              <span>naineet.in · Digitally Signed Resume Credentials</span>
             </div>
 
-            <h1>
-                Verified Resume.<br>
-                <span class="gradient-text">Stronger Trust.</span>
+            <h1 class="hero-stagger hero-delay-2 text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-saasInk">
+              Turn every resume into a
+              <span class="bg-gradient-to-r from-indigoBrand via-violetBrand to-emeraldDeep bg-clip-text text-transparent">
+                digitally signed, verified proof
+              </span>
+              recruiters trust.
             </h1>
 
-            <p class="hero-description">
-                Present your professional credentials with a digitally
-                signed verified resume. Track verification progress and
-                help recruiters review relevant information more clearly.
+            <p class="hero-stagger hero-delay-3 text-base sm:text-[17px] leading-relaxed text-saasMuted max-w-2xl">
+              Naineet runs a 4-point verification across identity, academics, work experience, and skills—issuing a cryptographically signed resume record, a shareable <span class="font-mono text-sm text-indigoDeep font-medium">naineet.in/v/</span> link, and instant credential lookup.
             </p>
 
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#track">
-                    View Verified Resume <span>→</span>
-                </a>
-
-                <a class="btn btn-outline" href="#recruiters">
-                    I'm a Recruiter ↗
-                </a>
-            </div>
-
-            <div class="hero-proof">
-                <span class="proof-item">
-                    <span class="proof-check">✓</span>
-                    Verification Information
+            <!-- Interactive Resume Drop / Verification Submission Zone -->
+            <div id="resumeDropCard" class="hero-stagger hero-delay-4 bg-saasSurface rounded-2xl border-2 border-dashed border-indigoBrand/35 hover:border-indigoBrand p-5 sm:p-6 shadow-saas transition-all duration-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigoBrand">
+                  <svg class="w-4 h-4 text-violetBrand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 14v2a1 1 0 001 1h10a1 1 0 001-1v-2M10 3v11m0-11l-3.5 3.5M10 3l3.5 3.5" />
+                  </svg>
+                  Interactive Resume Verification Simulator
                 </span>
-
-                <span class="proof-item">
-                    <span class="proof-check">✓</span>
-                    Digital Signature
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emeraldBrand/12 text-emeraldDeep font-semibold">
+                  PDF / DOCX · 4-Point Scan
                 </span>
+              </div>
 
-                <span class="proof-item">
-                    <span class="proof-check">✓</span>
-                    Resume Tracking
-                </span>
-            </div>
+              <div
+                id="dropZoneArea"
+                tabindex="0"
+                role="button"
+                aria-label="Drop resume PDF or DOCX here or choose a sample resume to run 4-point verification check"
+                class="rounded-xl bg-gradient-to-br from-saasCanvas via-indigoBrand/[0.03] to-violetBrand/[0.04] border border-slate-200/90 p-5 text-center transition-all duration-200 hover:shadow-glowIndigo cursor-pointer"
+              >
+                <input id="resumeFileInput" type="file" accept=".pdf,.doc,.docx" class="hidden" />
+                <div class="w-11 h-11 mx-auto rounded-2xl bg-gradient-to-br from-indigoBrand to-violetBrand text-white flex items-center justify-center shadow-md mb-3">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <p id="dropZoneTitle" class="text-sm sm:text-base font-semibold text-saasInk">
+                  Drag &amp; drop your resume (PDF / DOCX) or <span class="text-indigoBrand underline decoration-indigoBrand/40 underline-offset-4">browse files</span>
+                </p>
+                <p id="dropZoneSub" class="text-xs text-saasMuted mt-1">
+                  Or launch an instant sample check below to watch the animated 4-point verification sequence
+                </p>
 
-        </div>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); triggerResumeFilePicker();"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-saasSurface text-indigoDeep border border-indigoBrand/30 hover:bg-indigoBrand/5 transition-colors cursor-pointer"
+                  >
+                    Select Resume File
+                  </button>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); runSampleVerificationScan('Ananya Deshmukh — Backend Engineer.pdf');"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-indigoBrand to-violetBrand hover:opacity-95 shadow-xs transition-all cursor-pointer"
+                  >
+                    Run Sample 4-Point Check
+                  </button>
+                </div>
+              </div>
 
-        <!-- VISUAL RESUME PREVIEW -->
-
-        <div class="resume-area">
-
-            <div class="resume-window">
-
-                <div class="resume-toolbar">
-                    <span>Resume Document Preview</span>
-                    <span class="pdf-label">▣ PDF</span>
+              <!-- Animated 4-Point Scan Progress Sequence -->
+              <div id="scanProgressPanel" class="mt-4 rounded-xl bg-saasCanvas border border-slate-200/90 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="scanStatusLabel" class="font-semibold text-saasInk flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emeraldBrand"></span>
+                    <span>Ready — Last signed: Ananya_Deshmukh_Resume.pdf</span>
+                  </span>
+                  <span id="scanPercentLabel" class="font-mono font-bold text-indigoBrand tabular-nums">100%</span>
                 </div>
 
-                <div class="resume-document">
-
-                    <div class="document-top">
-
-                        <div class="document-initials">VR</div>
-
-                        <div class="document-person">
-                            <h2>Verified Candidate</h2>
-                            <p>Professional Profile</p>
-                            <p>Skills · Education · Experience</p>
-                        </div>
-
-                        <div class="document-seal">✓</div>
-
-                    </div>
-
-                    <div class="document-verified">
-                        <span class="document-verified-icon">✓</span>
-                        <span>
-                            <strong>Digitally Signed Verified Resume</strong>
-                            <small>Verification details available for review</small>
-                        </span>
-                    </div>
-
-                    <div class="document-section">
-                        <h3>Professional Summary</h3>
-                        <p>
-                            A structured professional profile presenting
-                            relevant candidate details, qualifications,
-                            experience and skills for review.
-                        </p>
-                    </div>
-
-                    <div class="document-section">
-                        <h3>Education</h3>
-                        <p>
-                            Qualification and institution details are
-                            displayed according to the candidate's
-                            available verification record.
-                        </p>
-                    </div>
-
-                    <div class="document-section">
-                        <h3>Technical Skills</h3>
-                        <div class="document-skills">
-                            <span>Technical Skills</span>
-                            <span>Programming</span>
-                            <span>Databases</span>
-                            <span>Web Technologies</span>
-                        </div>
-                    </div>
-
-                    <div class="document-section">
-                        <h3>Work Experience</h3>
-                        <ul>
-                            <li>Professional experience records</li>
-                            <li>Employment details for review</li>
-                            <li>Skills and qualifications</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-stamp">
-                        ✓ VERIFIED PROFILE
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="floating-verification">
-                <span class="floating-check">✓</span>
-                <span>
-                    <strong>Digitally Signed Verified Resume</strong>
-                    <small>Check the candidate's verification record</small>
-                </span>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- TRUST HIGHLIGHTS -->
-
-<div class="trust-strip">
-    <div class="container trust-grid">
-
-        <div class="trust-item">
-            <span class="trust-icon">✓</span>
-            <span>
-                <strong>Verification</strong>
-                <small>Review verification details</small>
-            </span>
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">▤</span>
-            <span>
-                <strong>Digital Resume</strong>
-                <small>Structured candidate profile</small>
-            </span>
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">◷</span>
-            <span>
-                <strong>Resume Tracking</strong>
-                <small>Follow verification progress</small>
-            </span>
-        </div>
-
-        <div class="trust-item">
-            <span class="trust-icon">↗</span>
-            <span>
-                <strong>Recruiter Access</strong>
-                <small>Review relevant details</small>
-            </span>
-        </div>
-
-    </div>
-</div>
-
-<!-- CANDIDATES AND RECRUITERS -->
-
-<section class="audiences">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="kicker">One platform, two sides</span>
-
-            <h2 class="heading">
-                Built for Candidates.<br>
-                Designed for Recruiters.
-            </h2>
-
-            <p class="description">
-                Make resume verification easier to follow and candidate
-                information easier to review.
-            </p>
-        </div>
-
-        <div class="audience-grid">
-
-            <article class="audience-card reveal" id="candidates">
-
-                <span class="audience-label">FOR CANDIDATES</span>
-
-                <h3>Get verified.<br>Get noticed.</h3>
-
-                <ul>
-                    <li>Present your professional credentials</li>
-                    <li>Track your resume verification progress</li>
-                    <li>Access your verified resume information</li>
-                    <li>Share your profile with recruiters</li>
-                </ul>
-
-                <a class="btn btn-primary" href="#track">
-                    Track My Resume →
-                </a>
-
-                <div class="audience-art" aria-hidden="true">
-                    <div class="art-person"></div>
-                    <div class="art-card">✓ Verified Profile</div>
+                <!-- Progress Track -->
+                <div class="relative h-2.5 w-full rounded-full bg-slate-200 overflow-hidden scan-shimmer">
+                  <div
+                    id="scanProgressBar"
+                    class="h-full rounded-full bg-gradient-to-r from-indigoBrand via-violetBrand to-emeraldBrand transition-all duration-300 ease-out"
+                    style="width: 100%;"
+                  ></div>
                 </div>
 
-            </article>
-
-            <article class="audience-card recruiter reveal" id="recruiters">
-
-                <span class="audience-label">FOR RECRUITERS</span>
-
-                <h3>Review with<br>more confidence.</h3>
-
-                <ul>
-                    <li>Review available candidate profiles</li>
-                    <li>Explore skills and qualifications</li>
-                    <li>Review available experience records</li>
-                    <li>Check the candidate's verification status</li>
-                </ul>
-
-                <a class="btn btn-dark" href="#how-it-works">
-                    How It Works ↗
-                </a>
-
-                <div class="audience-art" aria-hidden="true">
-                    <div class="art-person"></div>
-                    <div class="art-card">✓ Candidate Details</div>
+                <!-- 4 Mini Step Indicators -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[11px]">
+                  <div id="scanStep-1" class="px-2.5 py-1.5 rounded-lg bg-emeraldBrand/12 border border-emeraldBrand/30 text-emeraldDeep font-semibold flex items-center justify-between">
+                    <span>1. Identity</span>
+                    <span>✓</span>
+                  </div>
+                  <div id="scanStep-2" class="px-2.5 py-1.5 rounded-lg bg-emeraldBrand/12 border border-emeraldBrand/30 text-emeraldDeep font-semibold flex items-center justify-between">
+                    <span>2. Academics</span>
+                    <span>✓</span>
+                  </div>
+                  <div id="scanStep-3" class="px-2.5 py-1.5 rounded-lg bg-emeraldBrand/12 border border-emeraldBrand/30 text-emeraldDeep font-semibold flex items-center justify-between">
+                    <span>3. Experience</span>
+                    <span>✓</span>
+                  </div>
+                  <div id="scanStep-4" class="px-2.5 py-1.5 rounded-lg bg-emeraldBrand/12 border border-emeraldBrand/30 text-emeraldDeep font-semibold flex items-center justify-between">
+                    <span>4. Skills</span>
+                    <span>✓</span>
+                  </div>
                 </div>
+              </div>
 
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<!-- BENEFITS -->
-
-<section id="why-naineet">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="kicker">Why Naineet</span>
-
-            <h2 class="heading">
-                Trust Built into the Resume Process.
-            </h2>
-
-            <p class="description">
-                A resume should be more than a document. Make verification
-                information accessible and relevant details easier to review.
-            </p>
-        </div>
-
-        <div class="benefit-grid">
-
-            <article class="benefit-card reveal">
-                <div class="benefit-icon">✓</div>
-                <h3>Digitally Signed Resume</h3>
-                <p>
-                    Present a resume associated with a verification record,
-                    with the available verification details clearly displayed.
-                </p>
-            </article>
-
-            <article class="benefit-card reveal">
-                <div class="benefit-icon">◷</div>
-                <h3>Resume Tracking</h3>
-                <p>
-                    Give candidates a clear place to enter their verification
-                    reference and continue to their profile.
-                </p>
-            </article>
-
-            <article class="benefit-card reveal">
-                <div class="benefit-icon">⌕</div>
-                <h3>Structured Information</h3>
-                <p>
-                    Organise relevant education, skills and experience
-                    information to make profile reviews easier.
-                </p>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<!-- HOW IT WORKS -->
-
-<section class="process" id="how-it-works">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="kicker">Simple and transparent</span>
-
-            <h2 class="heading">
-                From Resume to Verified Profile.
-            </h2>
-
-            <p class="description">
-                A straightforward journey for candidates and recruiters.
-            </p>
-        </div>
-
-        <div class="process-grid">
-
-            <article class="process-card reveal">
-                <span class="process-number">01</span>
-                <div class="process-icon">⇧</div>
-                <h3>Submit Your Resume</h3>
-                <p>
-                    Provide the information required by the resume
-                    verification process.
-                </p>
-            </article>
-
-            <article class="process-card reveal">
-                <span class="process-number">02</span>
-                <div class="process-icon">⌕</div>
-                <h3>Verification Review</h3>
-                <p>
-                    Relevant information is checked through the
-                    verification process.
-                </p>
-            </article>
-
-            <article class="process-card reveal">
-                <span class="process-number">03</span>
-                <div class="process-icon">▤</div>
-                <h3>Verified Resume</h3>
-                <p>
-                    Access the candidate's available verification
-                    information and resume profile.
-                </p>
-            </article>
-
-            <article class="process-card reveal">
-                <span class="process-number">04</span>
-                <div class="process-icon">↗</div>
-                <h3>Track and Share</h3>
-                <p>
-                    Enter a verification reference to continue to
-                    the corresponding candidate profile.
-                </p>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<!-- RESUME TRACKING -->
-
-<section class="tracking-section" id="track">
-
-    <div class="container">
-
-        <div class="tracking-panel">
-
-            <div class="tracking-copy reveal">
-
-                <span class="kicker">Resume Tracking</span>
-
-                <h2>
-                    Your verification journey,
-                    <span class="gradient-text">easier to follow.</span>
-                </h2>
-
-                <p>
-                    Have a resume verification reference? Enter it here
-                    to continue to the corresponding candidate profile.
-                </p>
-
-                <p>
-                    The profile displays information returned by the
-                    verification service. Access to additional resume
-                    information may require login.
-                </p>
-
-                <div class="tracking-features">
-                    <span class="tracking-feature">✓ Verification reference</span>
-                    <span class="tracking-feature">✓ Candidate profile</span>
-                    <span class="tracking-feature">✓ Status information</span>
-                </div>
-
-            </div>
-
-            <form class="tracking-form reveal" id="trackingForm">
-
-                <h3 class="form-heading">Track Your Resume</h3>
-
-                <p class="form-description">
-                    Enter your verification reference to continue.
-                </p>
-
-                <label for="verificationReference">
-                    Verification Reference
-                </label>
-
-                <div class="input-wrap">
-                    <span class="input-icon">⌕</span>
-
+              <!-- Quick Lookup Strip Inside Hero -->
+              <div class="mt-4 pt-4 border-t border-slate-200/80">
+                <form id="heroQuickLookupForm" class="flex flex-col sm:flex-row gap-2">
+                  <div class="relative flex-1">
+                    <label for="heroQuickLookupInput" class="sr-only">Lookup Verification ID or Short Code</label>
                     <input
-                        type="text"
-                        id="verificationReference"
-                        name="verificationReference"
-                        placeholder="e.g. NTV-2026-0002"
-                        autocomplete="off"
-                        maxlength="80"
-                        required
+                      id="heroQuickLookupInput"
+                      type="text"
+                      value="NNT-2026-8492"
+                      placeholder="Enter Verification ID (e.g. NNT-2026-8492) or Short Code (VRF-4091)"
+                      class="w-full px-3.5 py-2 rounded-xl bg-saasCanvas border border-slate-200 focus:border-indigoBrand focus:ring-2 focus:ring-indigoBrand/15 font-mono text-xs sm:text-sm tabular-nums text-saasInk outline-none transition-all"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-saasInk hover:bg-indigoDeep transition-colors cursor-pointer shrink-0"
+                  >
+                    Instant Lookup
+                  </button>
+                </form>
+
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-saasSubtle font-medium">Try IDs:</span>
+                  <button
+                    type="button"
+                    onclick="loadHeroRecord('NNT-2026-8492')"
+                    class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold tabular-nums bg-emeraldBrand/12 text-emeraldDeep border border-emeraldBrand/25 hover:bg-emeraldBrand/20 transition-colors cursor-pointer"
+                  >
+                    NNT-2026-8492
+                  </button>
+                  <button
+                    type="button"
+                    onclick="loadHeroRecord('VRF-4091')"
+                    class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold tabular-nums bg-indigoBrand/10 text-indigoDeep border border-indigoBrand/25 hover:bg-indigoBrand/20 transition-colors cursor-pointer"
+                  >
+                    VRF-4091
+                  </button>
+                  <button
+                    type="button"
+                    onclick="loadHeroRecord('NNT-2026-7710')"
+                    class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold tabular-nums bg-amberBrand/15 text-amberDeep border border-amberBrand/35 hover:bg-amberBrand/25 transition-colors cursor-pointer"
+                  >
+                    NNT-2026-7710
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Floating Digitally Signed Verified Resume Preview Card -->
+          <div class="lg:col-span-5 relative hero-stagger hero-delay-3">
+            <!-- Floating Accent Badge Top-Right -->
+            <div class="animate-float-badge hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-saasSurface border border-emeraldBrand/30 shadow-lg text-xs font-semibold text-emeraldDeep mb-3 lg:mb-0 lg:absolute lg:-top-4 lg:-right-3 z-20">
+              <span class="w-5 h-5 rounded-full bg-emeraldBrand text-white flex items-center justify-center text-[11px]">✓</span>
+              <span>Signed Record Active</span>
+            </div>
+
+            <div id="heroSignedCard" class="animate-float-card bg-saasSurface rounded-2xl border border-indigoBrand/20 shadow-saasHover overflow-hidden transition-all duration-300">
+              <!-- Vibrant Top Bar -->
+              <div class="px-5 py-4 bg-gradient-to-r from-indigoBrand via-violetBrand to-indigoDeep text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M10 1.5a1 1 0 01.414.09l6.5 3A1 1 0 0117.5 5.5v4.5c0 4.65-3.05 8.67-7.16 9.93a1 1 0 01-.68 0C5.55 18.67 2.5 14.65 2.5 10V5.5a1 1 0 01.586-.91l6.5-3A1 1 0 0110 1.5zm3.707 7.207a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-100">Digitally Signed Resume</div>
+                    <div id="heroCardBadge" class="text-xs font-bold tracking-wide text-emerald-300">VERIFIED · VALID SIGNATURE</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/15 text-white">ED25519</span>
+              </div>
+
+              <!-- Card Content -->
+              <div id="heroSignedCardBody" class="p-5 sm:p-6 space-y-4 tab-animate">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 id="heroCardName" class="text-lg font-bold text-saasInk">Ananya Deshmukh</h2>
+                    <p id="heroCardRole" class="text-xs sm:text-sm text-saasMuted">Senior Backend Engineer · Pune, India</p>
+                  </div>
+                  <span id="heroCardValidityPill" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-bold bg-emeraldBrand/12 text-emeraldDeep border border-emeraldBrand/25 shrink-0">
+                    ACTIVE
+                  </span>
+                </div>
+
+                <!-- Reference ID, Verification Date, Short Code -->
+                <div class="grid grid-cols-3 gap-2.5 rounded-xl bg-saasCanvas p-3 border border-slate-200/80 font-mono text-xs tabular-nums">
+                  <div>
+                    <div class="text-[10px] text-saasSubtle uppercase">Reference ID</div>
+                    <div id="heroCardRef" class="font-bold text-indigoDeep mt-0.5">NNT-2026-8492</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-saasSubtle uppercase">Verified On</div>
+                    <div id="heroCardDate" class="font-semibold text-saasInk mt-0.5">2026-11-18</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-saasSubtle uppercase">Short Code</div>
+                    <div id="heroCardCode" class="font-semibold text-violetBrand mt-0.5">VRF-4091</div>
+                  </div>
+                </div>
+
+                <!-- Cryptographic Signature Strip -->
+                <div class="rounded-xl bg-gradient-to-r from-indigoBrand/[0.06] via-violetBrand/[0.06] to-emeraldBrand/[0.06] border border-indigoBrand/15 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-saasSubtle">Digital Signature Digest</div>
+                    <div id="heroCardSig" class="font-mono text-[11px] text-saasInk truncate">sig_9f84c2e1...77b0a4d9·naineet.in</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-saasSurface border border-slate-200 font-mono text-[10px] font-semibold text-indigoBrand shrink-0">
+                    4/4 CHECKS
+                  </span>
+                </div>
+
+                <!-- Summary Verification Points -->
+                <ul id="heroCardHighlights" class="space-y-1.5 text-xs text-saasMuted">
+                  <li class="flex items-center gap-2"><span class="text-emeraldBrand font-bold">✓</span> Identity &amp; legal profile verified</li>
+                  <li class="flex items-center gap-2"><span class="text-emeraldBrand font-bold">✓</span> B.Tech CS (2024) &amp; institution confirmed</li>
+                  <li class="flex items-center gap-2"><span class="text-emeraldBrand font-bold">✓</span> Work tenure &amp; core stack corroborated</li>
+                </ul>
+
+                <!-- Shareable Profile Link + Copy Button -->
+                <div class="pt-3 border-t border-slate-200/80">
+                  <div class="text-[11px] font-semibold text-saasSubtle mb-1.5">Shareable Verified Profile URL</div>
+                  <div class="flex items-center gap-2 bg-saasCanvas border border-slate-200 rounded-xl p-1.5 pl-3">
+                    <span id="heroCardLink" class="font-mono text-xs text-indigoDeep font-medium truncate flex-1">
+                      https://naineet.in/v/ananya-deshmukh-8492
+                    </span>
+                    <button
+                      type="button"
+                      onclick="copyTextWithFeedback(document.getElementById('heroCardLink').textContent.trim(), this)"
+                      class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-indigoBrand to-violetBrand hover:opacity-95 transition-opacity cursor-pointer shrink-0"
                     >
+                      Copy Link
+                    </button>
+                  </div>
                 </div>
-
-                <button class="tracking-submit" type="submit">
-                    Continue to Tracking <span>→</span>
-                </button>
-
-                <div
-                    class="form-message"
-                    id="trackingMessage"
-                    role="status"
-                    aria-live="polite">
-                </div>
-
-                <p class="form-note">
-                    Enter the verification reference provided for
-                    the candidate profile you want to view.
-                </p>
-
-            </form>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- ADDITIONAL BENEFITS -->
-
-<section>
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="kicker">A clearer experience</span>
-
-            <h2 class="heading">
-                More Clarity for Every Profile Review.
-            </h2>
-
-            <p class="description">
-                Focus on presenting available verification information
-                in a clear, consistent and responsible way.
-            </p>
-        </div>
-
-        <div class="why-grid">
-
-            <article class="why-card reveal">
-                <div class="benefit-icon">▤</div>
-                <h3>Organised Profiles</h3>
-                <p>
-                    Keep available candidate information organised
-                    into easy-to-understand sections.
-                </p>
-            </article>
-
-            <article class="why-card reveal">
-                <div class="benefit-icon">✓</div>
-                <h3>Visible Verification</h3>
-                <p>
-                    Make the status and verification reference
-                    easier to locate and review.
-                </p>
-            </article>
-
-            <article class="why-card reveal">
-                <div class="benefit-icon">↗</div>
-                <h3>Convenient Access</h3>
-                <p>
-                    Let users continue to the candidate profile
-                    using a verification reference.
-                </p>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<!-- FAQ -->
-
-<section id="faq">
-    <div class="container">
-
-        <div class="faq-layout">
-
-            <div class="reveal">
-                <span class="kicker">FAQs</span>
-
-                <h2 class="heading">
-                    Good to Know Before You Start.
-                </h2>
-
-                <p class="description">
-                    Learn how resume verification and tracking work
-                    on the Naineet landing page.
-                </p>
+              </div>
             </div>
-
-            <div class="faq-list reveal">
-
-                <div class="faq-item open">
-                    <button
-                        class="faq-question"
-                        type="button"
-                        aria-expanded="true">
-                        What is a digitally signed verified resume?
-                        <span class="faq-plus">+</span>
-                    </button>
-
-                    <div class="faq-answer">
-                        It is a resume associated with a verification
-                        record or digital signature. The exact checks
-                        and meaning depend on the verification service.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button
-                        class="faq-question"
-                        type="button"
-                        aria-expanded="false">
-                        How do I track my resume?
-                        <span class="faq-plus">+</span>
-                    </button>
-
-                    <div class="faq-answer">
-                        Enter your verification reference in the
-                        Track Your Resume section and continue to
-                        the associated candidate profile.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button
-                        class="faq-question"
-                        type="button"
-                        aria-expanded="false">
-                        What information is shown on the profile?
-                        <span class="faq-plus">+</span>
-                    </button>
-
-                    <div class="faq-answer">
-                        The profile should show information supplied
-                        by the verification API, such as the candidate's
-                        name, verification status, available skills,
-                        education and experience records.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button
-                        class="faq-question"
-                        type="button"
-                        aria-expanded="false">
-                        Does a verified resume guarantee a job?
-                        <span class="faq-plus">+</span>
-                    </button>
-
-                    <div class="faq-answer">
-                        No. Verification does not guarantee an interview,
-                        selection or employment.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button
-                        class="faq-question"
-                        type="button"
-                        aria-expanded="false">
-                        Why is my verification reference not working?
-                        <span class="faq-plus">+</span>
-                    </button>
-
-                    <div class="faq-answer">
-                        Check that the reference is correct and that
-                        the verification service supports the record.
-                        The profile page must also be connected to
-                        the correct API lookup method.
-                    </div>
-                </div>
-
-            </div>
-
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<!-- FINAL CALL TO ACTION -->
-
-<section class="final-cta">
-    <div class="container">
-
-        <div class="cta-box reveal">
-
-            <span class="kicker">Your next step starts here</span>
-
-            <h2>
-                A More Trusted Resume.<br>
-                A Clearer Hiring Journey.
+    <!-- 3. 4-Point Verification Process -->
+    <section id="four-point-section" class="py-16 sm:py-24 bg-saasSurface border-y border-slate-200/80 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violetBrand/10 text-violetBrand mb-2.5">
+              4-Point Verification Process
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-saasInk">
+              Four rigorous checks behind every signed resume.
             </h2>
-
-            <p>
-                Continue to your candidate profile using your
-                verification reference, or explore how Naineet
-                supports candidates and recruiters.
+            <p class="mt-2.5 text-sm sm:text-base text-saasMuted">
+              Click any tab or card below to see how Naineet validates each pillar and presents verified proof on the signed profile.
             </p>
-
-            <a class="btn btn-primary" href="#track">
-                View Verified Resume ↗
-            </a>
-
+          </div>
         </div>
 
-    </div>
-</section>
+        <!-- 4 Interactive Tabs -->
+        <div role="tablist" aria-label="4-Point Verification Tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-pillar-tab="identity"
+            onclick="setActivePillar('identity')"
+            class="pillar-tab group p-4 rounded-2xl border-2 border-indigoBrand bg-gradient-to-br from-indigoBrand/10 to-violetBrand/5 text-left shadow-sm hover:shadow-saasHover transition-all duration-200 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-indigoBrand">01 · IDENTITY</span>
+              <span class="w-6 h-6 rounded-full bg-emeraldBrand text-white text-xs font-bold flex items-center justify-center shadow-xs">✓</span>
+            </div>
+            <div class="font-bold text-saasInk text-base mt-2">Identity</div>
+            <div class="text-xs text-saasMuted mt-0.5">Legal match &amp; authenticity</div>
+          </button>
 
-</main>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pillar-tab="academics"
+            onclick="setActivePillar('academics')"
+            class="pillar-tab group p-4 rounded-2xl border border-slate-200 bg-saasCanvas hover:border-violetBrand/50 text-left hover:shadow-saas transition-all duration-200 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-violetBrand">02 · ACADEMICS</span>
+              <span class="w-6 h-6 rounded-full bg-emeraldBrand/15 text-emeraldDeep text-xs font-bold flex items-center justify-center group-hover:bg-emeraldBrand group-hover:text-white transition-colors">✓</span>
+            </div>
+            <div class="font-bold text-saasInk text-base mt-2">Academic Details</div>
+            <div class="text-xs text-saasMuted mt-0.5">Degree, school &amp; grad year</div>
+          </button>
 
-<!-- FOOTER -->
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pillar-tab="experience"
+            onclick="setActivePillar('experience')"
+            class="pillar-tab group p-4 rounded-2xl border border-slate-200 bg-saasCanvas hover:border-indigoBrand/50 text-left hover:shadow-saas transition-all duration-200 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-indigoBrand">03 · EXPERIENCE</span>
+              <span class="w-6 h-6 rounded-full bg-emeraldBrand/15 text-emeraldDeep text-xs font-bold flex items-center justify-center group-hover:bg-emeraldBrand group-hover:text-white transition-colors">✓</span>
+            </div>
+            <div class="font-bold text-saasInk text-base mt-2">Work Experience</div>
+            <div class="text-xs text-saasMuted mt-0.5">Roles, tenure &amp; internships</div>
+          </button>
 
-<footer class="site-footer">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pillar-tab="skills"
+            onclick="setActivePillar('skills')"
+            class="pillar-tab group p-4 rounded-2xl border border-slate-200 bg-saasCanvas hover:border-emeraldBrand/60 text-left hover:shadow-saas transition-all duration-200 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-emeraldDeep">04 · SKILLS</span>
+              <span class="w-6 h-6 rounded-full bg-emeraldBrand/15 text-emeraldDeep text-xs font-bold flex items-center justify-center group-hover:bg-emeraldBrand group-hover:text-white transition-colors">✓</span>
+            </div>
+            <div class="font-bold text-saasInk text-base mt-2">Skills</div>
+            <div class="text-xs text-saasMuted mt-0.5">Corroborated capabilities</div>
+          </button>
+        </div>
 
-    <div class="container footer-main">
+        <!-- Active Pillar Showcase Card -->
+        <div id="pillarShowcaseCard" class="rounded-2xl bg-gradient-to-br from-saasCanvas via-white to-indigoBrand/[0.04] border border-slate-200/90 p-6 sm:p-8 shadow-saas tab-animate">
+          <!-- Populated dynamically by setActivePillar() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Digitally Signed Verified Resume & Instant Verification Lookup -->
+    <section id="signed-lookup-section" class="py-16 sm:py-24 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emeraldBrand/12 text-emeraldDeep mb-2.5">
+            Digitally Signed Resume &amp; Instant Lookup
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-saasInk">
+            Verify any candidate record by number, short code, or link.
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-saasMuted">
+            Recruiters, hiring managers, and verifiers can look up a verification number, short code, or <span class="font-mono text-sm text-indigoDeep">naineet.in/v/</span> link to confirm authenticity, date, and validity status immediately.
+          </p>
+        </div>
+
+        <div class="bg-saasSurface rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-saas">
+          <form id="consoleLookupForm" class="flex flex-col md:flex-row gap-3">
+            <div class="flex-1">
+              <label for="consoleLookupInput" class="block text-xs font-semibold text-saasMuted mb-1.5">
+                Verification Number, Short Code, or Shareable Profile Link
+              </label>
+              <input
+                id="consoleLookupInput"
+                type="text"
+                value="NNT-2026-8492"
+                placeholder="Enter NNT-2026-8492, VRF-4091, NNT-2026-7710, or https://naineet.in/v/..."
+                class="w-full px-4 py-3 rounded-xl bg-saasCanvas border border-slate-200 focus:border-indigoBrand focus:ring-2 focus:ring-indigoBrand/15 font-mono text-sm tabular-nums text-saasInk outline-none transition-all"
+              />
+            </div>
+            <div class="md:self-end">
+              <button
+                type="submit"
+                class="w-full md:w-auto px-6 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigoBrand via-violetBrand to-indigoDeep hover:opacity-95 shadow-md transition-all cursor-pointer"
+              >
+                Verify Credential
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Lookup Samples -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-saasSubtle">Quick samples:</span>
+            <button
+              type="button"
+              onclick="lookupFromConsole('NNT-2026-8492')"
+              class="px-3 py-1.5 rounded-xl font-mono font-semibold tabular-nums bg-emeraldBrand/12 text-emeraldDeep border border-emeraldBrand/25 hover:bg-emeraldBrand/20 transition-colors cursor-pointer"
+            >
+              NNT-2026-8492 (Verified)
+            </button>
+            <button
+              type="button"
+              onclick="lookupFromConsole('VRF-4091')"
+              class="px-3 py-1.5 rounded-xl font-mono font-semibold tabular-nums bg-indigoBrand/10 text-indigoDeep border border-indigoBrand/25 hover:bg-indigoBrand/20 transition-colors cursor-pointer"
+            >
+              VRF-4091 (Short Code)
+            </button>
+            <button
+              type="button"
+              onclick="lookupFromConsole('https://naineet.in/v/rohan-kulkarni-4091')"
+              class="px-3 py-1.5 rounded-xl font-mono font-semibold bg-violetBrand/10 text-violetBrand border border-violetBrand/25 hover:bg-violetBrand/20 transition-colors cursor-pointer"
+            >
+              Profile Link
+            </button>
+            <button
+              type="button"
+              onclick="lookupFromConsole('NNT-2026-7710')"
+              class="px-3 py-1.5 rounded-xl font-mono font-semibold tabular-nums bg-amberBrand/15 text-amberDeep border border-amberBrand/35 hover:bg-amberBrand/25 transition-colors cursor-pointer"
+            >
+              NNT-2026-7710 (In Review)
+            </button>
+            <button
+              type="button"
+              onclick="lookupFromConsole('NNT-2026-0000')"
+              class="px-3 py-1.5 rounded-xl font-mono font-semibold tabular-nums bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors cursor-pointer"
+            >
+              NNT-2026-0000 (Not Found)
+            </button>
+          </div>
+
+          <!-- Full Verification Lookup Result Card -->
+          <div id="consoleLookupResult" class="mt-6 pt-6 border-t border-slate-200/80">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Candidate Journey & Tracking -->
+    <section id="candidate-tracker-section" class="py-16 sm:py-24 bg-saasSurface border-y border-slate-200/80 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigoBrand/10 text-indigoBrand mb-2.5">
+              Candidate Journey &amp; Tracking
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-saasInk">
+              Follow every status update from submission to verified link.
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-saasMuted">
+              Switch between <span class="font-semibold text-saasInk">Submitted</span>, <span class="font-semibold text-amberDeep">Under Review</span>, and <span class="font-semibold text-emeraldDeep">Verified</span> to preview timestamps, progress, and shareable link readiness.
+            </p>
+          </div>
+
+          <!-- Stage Selector Pills -->
+          <div role="group" aria-label="Candidate Journey Stages" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-saasCanvas border border-slate-200 self-start">
+            <button
+              type="button"
+              data-journey-btn="submitted"
+              onclick="setJourneyStage('submitted')"
+              class="journey-btn px-4 py-2 rounded-xl text-xs font-bold text-saasMuted hover:text-saasInk transition-all cursor-pointer"
+            >
+              Submitted
+            </button>
+            <button
+              type="button"
+              data-journey-btn="under_review"
+              onclick="setJourneyStage('under_review')"
+              class="journey-btn px-4 py-2 rounded-xl text-xs font-bold text-saasMuted hover:text-saasInk transition-all cursor-pointer"
+            >
+              Under Review
+            </button>
+            <button
+              type="button"
+              data-journey-btn="verified"
+              onclick="setJourneyStage('verified')"
+              class="journey-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigoBrand to-violetBrand text-white shadow-sm transition-all cursor-pointer"
+            >
+              Verified
+            </button>
+          </div>
+        </div>
+
+        <!-- Tracker Card with Animated Progress Bar -->
+        <div class="rounded-2xl bg-saasCanvas border border-slate-200/90 p-6 sm:p-8 shadow-saas">
+          <!-- Overall Progress Bar -->
+          <div class="mb-7">
+            <div class="flex items-center justify-between text-xs font-mono mb-2">
+              <span id="journeyProgressCaption" class="font-bold text-emeraldDeep">STAGE 3 OF 3 · DIGITALLY SIGNED &amp; LIVE</span>
+              <span id="journeyProgressPct" class="font-bold text-indigoBrand tabular-nums">100%</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div
+                id="journeyProgressBar"
+                class="h-full rounded-full bg-gradient-to-r from-indigoBrand via-violetBrand to-emeraldBrand transition-all duration-500 ease-out"
+                style="width: 100%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- 3 Stage Columns -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+            <button
+              type="button"
+              onclick="setJourneyStage('submitted')"
+              id="journeyStep-submitted"
+              class="text-left p-4 rounded-xl bg-saasSurface border border-slate-200 hover:border-indigoBrand/40 transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-indigoBrand">01 · SUBMITTED</span>
+                <span id="journeyBadge-submitted" class="px-2 py-0.5 rounded bg-emeraldBrand/12 text-emeraldDeep font-semibold">Done</span>
+              </div>
+              <div class="font-bold text-saasInk text-sm mt-1.5">Resume &amp; Details Logged</div>
+              <div class="font-mono text-[11px] text-saasSubtle mt-1 tabular-nums">Nov 16, 2026 · 09:14 IST</div>
+            </button>
+
+            <button
+              type="button"
+              onclick="setJourneyStage('under_review')"
+              id="journeyStep-under_review"
+              class="text-left p-4 rounded-xl bg-saasSurface border border-slate-200 hover:border-amberBrand/50 transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-amberDeep">02 · UNDER REVIEW</span>
+                <span id="journeyBadge-under_review" class="px-2 py-0.5 rounded bg-emeraldBrand/12 text-emeraldDeep font-semibold">Done</span>
+              </div>
+              <div class="font-bold text-saasInk text-sm mt-1.5">4-Point Verification Checks</div>
+              <div class="font-mono text-[11px] text-saasSubtle mt-1 tabular-nums">Nov 17, 2026 · 14:40 IST</div>
+            </button>
+
+            <button
+              type="button"
+              onclick="setJourneyStage('verified')"
+              id="journeyStep-verified"
+              class="text-left p-4 rounded-xl bg-saasSurface border-2 border-emeraldBrand shadow-sm transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-emeraldDeep">03 · VERIFIED</span>
+                <span id="journeyBadge-verified" class="px-2 py-0.5 rounded bg-emeraldBrand text-white font-semibold">Active</span>
+              </div>
+              <div class="font-bold text-saasInk text-sm mt-1.5">Signed Link Issued</div>
+              <div class="font-mono text-[11px] text-saasSubtle mt-1 tabular-nums">Nov 18, 2026 · 11:05 IST</div>
+            </button>
+          </div>
+
+          <!-- Stage Detail & Shareable Link Preview -->
+          <div id="journeyStagePanel" class="rounded-2xl bg-saasSurface border border-slate-200/90 p-5 sm:p-6 tab-animate">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Recruiter Insights -->
+    <section id="recruiter-insights-section" class="py-16 sm:py-24 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violetBrand/10 text-violetBrand mb-2.5">
+              Recruiter Insights
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-saasInk">
+              Every verified credential organized for rapid hiring decisions.
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-saasMuted">
+              Switch candidate profiles or filter by skill/role focus to inspect verified degree, institution, graduation year, technical skills, internships, work history, location, and availability.
+            </p>
+          </div>
+
+          <!-- Candidate Profile Switcher + Skill Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-recruiter-cand="ananya"
+              onclick="selectRecruiterCandidate('ananya')"
+              class="rec-cand-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigoBrand text-white shadow-xs transition-all cursor-pointer"
+            >
+              Ananya Deshmukh
+            </button>
+            <button
+              type="button"
+              data-recruiter-cand="rohan"
+              onclick="selectRecruiterCandidate('rohan')"
+              class="rec-cand-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-saasSurface text-saasMuted border border-slate-200 hover:text-saasInk transition-all cursor-pointer"
+            >
+              Rohan Kulkarni
+            </button>
+            <button
+              type="button"
+              data-recruiter-cand="kavya"
+              onclick="selectRecruiterCandidate('kavya')"
+              class="rec-cand-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-saasSurface text-saasMuted border border-slate-200 hover:text-saasInk transition-all cursor-pointer"
+            >
+              Kavya Menon
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Filter Chips & Copy Recruiter Summary Action -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Recruiter Insights by Skill Focus">
+            <span class="text-xs font-semibold text-saasSubtle mr-1">Focus filter:</span>
+            <button
+              type="button"
+              data-skill-filter="all"
+              onclick="setSkillFilter('all')"
+              class="skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasInk text-white transition-colors cursor-pointer"
+            >
+              All Credentials
+            </button>
+            <button
+              type="button"
+              data-skill-filter="backend"
+              onclick="setSkillFilter('backend')"
+              class="skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasSurface text-saasMuted border border-slate-200 hover:border-indigoBrand/40 transition-colors cursor-pointer"
+            >
+              Backend &amp; Systems
+            </button>
+            <button
+              type="button"
+              data-skill-filter="frontend"
+              onclick="setSkillFilter('frontend')"
+              class="skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasSurface text-saasMuted border border-slate-200 hover:border-violetBrand/40 transition-colors cursor-pointer"
+            >
+              Full-Stack &amp; UI
+            </button>
+            <button
+              type="button"
+              data-skill-filter="data"
+              onclick="setSkillFilter('data')"
+              class="skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasSurface text-saasMuted border border-slate-200 hover:border-emeraldBrand/50 transition-colors cursor-pointer"
+            >
+              Data &amp; Cloud
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyRecruiterSummary(this)"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-indigoDeep bg-indigoBrand/10 hover:bg-indigoBrand/15 border border-indigoBrand/25 transition-colors cursor-pointer"
+          >
+            Copy Recruiter Summary
+          </button>
+        </div>
+
+        <!-- 8-Field Recruiter Insights Grid -->
+        <div id="recruiterInsightsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tab-animate">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Accordion & Clean Footer -->
+    <section id="faq-section" class="py-16 sm:py-24 bg-saasSurface border-t border-slate-200/80 reveal-on-scroll">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigoBrand/10 text-indigoBrand mb-2.5">
+            Frequently Asked Questions
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-saasInk">
+            Clear answers for candidates &amp; hiring teams.
+          </h2>
+        </div>
+
+        <div class="space-y-3" id="faqAccordion">
+          <!-- FAQ 1 -->
+          <div class="faq-item rounded-2xl bg-saasCanvas border border-slate-200/90 overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="true"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-saasInk hover:bg-indigoBrand/[0.03] transition-colors cursor-pointer"
+            >
+              <span>What does Naineet's 4-point verification process check?</span>
+              <span class="faq-icon font-mono text-lg text-indigoBrand shrink-0">−</span>
+            </button>
+            <div class="faq-panel px-5 pb-4 text-sm text-saasMuted leading-relaxed border-t border-slate-200/60 pt-3">
+              Naineet evaluates four core areas before issuing a signed resume record: <strong class="text-saasInk">Identity</strong>, <strong class="text-saasInk">Academic Details</strong> (degree, institution, graduation year), <strong class="text-saasInk">Work Experience</strong> (roles, tenure, internships), and <strong class="text-saasInk">Skills</strong> corroborated against verified background context.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item rounded-2xl bg-saasCanvas border border-slate-200/90 overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-saasInk hover:bg-indigoBrand/[0.03] transition-colors cursor-pointer"
+            >
+              <span>How do recruiters verify a resume using a link, short code, or reference ID?</span>
+              <span class="faq-icon font-mono text-lg text-indigoBrand shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-saasMuted leading-relaxed border-t border-slate-200/60 pt-3">
+              Every verified candidate receives a unique reference ID (such as <span class="font-mono text-xs text-indigoDeep">NNT-2026-8492</span>), a short lookup code (such as <span class="font-mono text-xs text-indigoDeep">VRF-4091</span>), and a shareable <span class="font-mono text-xs text-indigoDeep">naineet.in/v/</span> link. Entering any of these in the lookup console displays the verification date, validity status, and verified summary.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl bg-saasCanvas border border-slate-200/90 overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-saasInk hover:bg-indigoBrand/[0.03] transition-colors cursor-pointer"
+            >
+              <span>How can candidates track their status across Submitted, Under Review, and Verified?</span>
+              <span class="faq-icon font-mono text-lg text-indigoBrand shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-saasMuted leading-relaxed border-t border-slate-200/60 pt-3">
+              Once a resume is submitted, candidates can track progression from <strong class="text-saasInk">Submitted</strong> to <strong class="text-amberDeep">Under Review</strong> and <strong class="text-emeraldDeep">Verified</strong>. As soon as verification completes, the digitally signed profile and shareable link become active for prospective employers.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl bg-saasCanvas border border-slate-200/90 overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-saasInk hover:bg-indigoBrand/[0.03] transition-colors cursor-pointer"
+            >
+              <span>How are candidate privacy and shared links handled?</span>
+              <span class="faq-icon font-mono text-lg text-indigoBrand shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-saasMuted leading-relaxed border-t border-slate-200/60 pt-3">
+              Naineet surfaces structured, verified credential summaries—such as degree, institution, graduation year, technical skills, internships, work history, location, and availability—without exposing unverified personal clutter, while giving candidates control over sharing their verification link.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Structured Footer for naineet.in -->
+  <footer class="bg-saasInk text-slate-300 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigoBrand to-emeraldBrand text-white flex items-center justify-center font-bold text-sm">
+              N
+            </span>
+            <div>
+              <div class="font-bold text-white text-base leading-none">Naineet</div>
+              <div class="font-mono text-xs text-indigo-300 mt-0.5">naineet.in</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Digitally signed resumes and instant credential verification connecting trusted job candidates with hiring teams.
+          </p>
+        </div>
 
         <div>
-            <a class="brand" href="#home">
-                <span class="brand-symbol">N</span>
-                <span>
-                    <span class="brand-name">naineet</span>
-                    <span class="brand-caption">TRUST &amp; VERIFICATION</span>
-                </span>
-            </a>
+          <div class="font-mono text-xs uppercase tracking-wider text-indigo-300 font-semibold mb-3">Platform</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#four-point-section" class="hover:text-white transition-colors">4-Point Verification</a></li>
+            <li><a href="#signed-lookup-section" class="hover:text-white transition-colors">Digitally Signed Resume</a></li>
+            <li><a href="#candidate-tracker-section" class="hover:text-white transition-colors">Candidate Tracker</a></li>
+            <li><a href="#recruiter-insights-section" class="hover:text-white transition-colors">Recruiter Insights</a></li>
+          </ul>
+        </div>
 
-            <p class="footer-description">
-                Naineet helps candidates access resume verification
-                information and gives recruiters a clearer way to
-                review available professional profiles.
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-3">Verification Tools</div>
+          <ul class="space-y-2 text-xs">
+            <li><button type="button" onclick="focusDropZone()" class="hover:text-white transition-colors cursor-pointer">Submit Resume Check</button></li>
+            <li><button type="button" onclick="lookupFromConsole('NNT-2026-8492')" class="hover:text-white transition-colors cursor-pointer">Lookup NNT-2026-8492</button></li>
+            <li><button type="button" onclick="lookupFromConsole('VRF-4091')" class="hover:text-white transition-colors cursor-pointer">Lookup Short Code VRF-4091</button></li>
+            <li><a href="#faq-section" class="hover:text-white transition-colors">FAQ &amp; Privacy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-violet-300 font-semibold mb-3">Contact &amp; Domain</div>
+          <ul class="space-y-2 text-xs font-mono text-slate-400">
+            <li>Domain: naineet.in</li>
+            <li>Verify: verify@naineet.in</li>
+            <li>Link Format: naineet.in/v/&lt;slug&gt;</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400 tabular-nums">
+        <span>© 2026 Naineet (naineet.in). All rights reserved.</span>
+        <span>4-Point Verified · Digitally Signed Credentials</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Credential database for hero preview card and instant verification lookup console
+    const CREDENTIALS = {
+      'NNT-2026-8492': {
+        refId: 'NNT-2026-8492',
+        shortCode: 'VRF-4091',
+        slug: 'ananya-deshmukh-8492',
+        name: 'Ananya Deshmukh',
+        role: 'Senior Backend Engineer · Pune, India',
+        status: 'VERIFIED',
+        validity: 'VALID · ACTIVE',
+        verifiedDate: '2026-11-18',
+        signature: 'ed25519_9f84c2e1d04b...77b0a4d9·naineet.in',
+        checksBadge: '4/4 VERIFIED',
+        highlights: [
+          'Identity & legal profile matched across verification records',
+          'B.Tech Computer Science (2024) & institution confirmed',
+          'Full-time engineering tenure & internship corroborated',
+        ],
+        summaryText: 'Ananya Deshmukh | Ref: NNT-2026-8492 (VRF-4091) | Status: VERIFIED (2026-11-18) | B.Tech CS (2024), COEP | Go, PostgreSQL, Kafka | Link: https://naineet.in/v/ananya-deshmukh-8492',
+      },
+      'VRF-4091': {
+        refId: 'NNT-2026-8492',
+        shortCode: 'VRF-4091',
+        slug: 'ananya-deshmukh-8492',
+        name: 'Ananya Deshmukh',
+        role: 'Senior Backend Engineer · Pune, India',
+        status: 'VERIFIED',
+        validity: 'VALID · ACTIVE',
+        verifiedDate: '2026-11-18',
+        signature: 'ed25519_9f84c2e1d04b...77b0a4d9·naineet.in',
+        checksBadge: '4/4 VERIFIED',
+        highlights: [
+          'Matched via short code VRF-4091 to signed record NNT-2026-8492',
+          'B.Tech Computer Science (2024) & institution confirmed',
+          'Work experience & technical stack corroborated',
+        ],
+        summaryText: 'Ananya Deshmukh | Ref: NNT-2026-8492 (VRF-4091) | Status: VERIFIED (2026-11-18) | Link: https://naineet.in/v/ananya-deshmukh-8492',
+      },
+      'NNT-2026-7710': {
+        refId: 'NNT-2026-7710',
+        shortCode: 'VRF-7710',
+        slug: 'arjun-sharma-7710',
+        name: 'Arjun Sharma',
+        role: 'Product & Cloud Engineer · Bengaluru, India',
+        status: 'UNDER_REVIEW',
+        validity: 'PENDING SIGNATURE',
+        verifiedDate: 'In Review (Est. 2026-12-11)',
+        signature: 'pending_signature_queue·naineet.in',
+        checksBadge: '3/4 COMPLETED',
+        highlights: [
+          'Identity & academic degree records cleared',
+          'Previous employer tenure check currently under review',
+          'Digital signature & active link issued upon step 4 completion',
+        ],
+        summaryText: 'Arjun Sharma | Ref: NNT-2026-7710 (VRF-7710) | Status: UNDER REVIEW (3/4 checks completed)',
+      },
+      'ROHAN-KULKARNI-4091': {
+        refId: 'NNT-2026-5520',
+        shortCode: 'VRF-5520',
+        slug: 'rohan-kulkarni-4091',
+        name: 'Rohan Kulkarni',
+        role: 'Full-Stack & Platform Engineer · Hyderabad, India',
+        status: 'VERIFIED',
+        validity: 'VALID · ACTIVE',
+        verifiedDate: '2026-12-03',
+        signature: 'ed25519_4c19a8f2e610...31e9c2a8·naineet.in',
+        checksBadge: '4/4 VERIFIED',
+        highlights: [
+          'Identity & legal profile verified with zero discrepancies',
+          'MCA Software Systems (2023) & graduation year confirmed',
+          'Work history, internship & TypeScript/React skills corroborated',
+        ],
+        summaryText: 'Rohan Kulkarni | Ref: NNT-2026-5520 | Status: VERIFIED (2026-12-03) | Link: https://naineet.in/v/rohan-kulkarni-4091',
+      },
+    };
+
+    // 4-Point Verification pillar data
+    const PILLARS = {
+      identity: {
+        step: 'PILLAR 01 OF 04 · IDENTITY',
+        title: 'Identity Verification',
+        accentClass: 'text-indigoBrand',
+        pillClass: 'bg-indigoBrand/10 text-indigoDeep border-indigoBrand/25',
+        description: 'Establishes a trusted identity anchor so recruiters know the candidate behind the resume is genuine and consistent.',
+        whatWeCheck: [
+          'Legal name and profile consistency across submitted verification records',
+          'Document authenticity and anti-impersonation checks',
+          'Prevents unverified proxy profiles or mismatched candidate identities',
+        ],
+        onSignedResume: 'Confirms verified identity status alongside the unique Reference ID and Short Code on naineet.in/v/.',
+      },
+      academics: {
+        step: 'PILLAR 02 OF 04 · ACADEMIC DETAILS',
+        title: 'Academic Details Verification',
+        accentClass: 'text-violetBrand',
+        pillClass: 'bg-violetBrand/10 text-violetBrand border-violetBrand/25',
+        description: 'Validates educational qualifications, awarding institutions, and graduation years without manual school follow-ups.',
+        whatWeCheck: [
+          'Degree title, program name, and awarding institution authenticity',
+          'Graduation year and study timeline alignment',
+          'Flags unconfirmed degrees or inflated graduation dates',
+        ],
+        onSignedResume: 'Publishes verified Degree, Institution, and Graduation Year directly in Recruiter Insights.',
+      },
+      experience: {
+        step: 'PILLAR 03 OF 04 · WORK EXPERIENCE',
+        title: 'Work Experience Verification',
+        accentClass: 'text-indigoDeep',
+        pillClass: 'bg-indigoBrand/10 text-indigoDeep border-indigoBrand/25',
+        description: 'Reviews employment history, job roles, and internship periods so hiring teams can trust career progression.',
+        whatWeCheck: [
+          'Employer organizations, role titles, and tenure dates',
+          'Internship durations and early-career experience records',
+          'Identifies unexplained timeline gaps or unverified role claims',
+        ],
+        onSignedResume: 'Displays verified Work History and Internships with clear tenure windows.',
+      },
+      skills: {
+        step: 'PILLAR 04 OF 04 · SKILLS',
+        title: 'Skills Corroboration',
+        accentClass: 'text-emeraldDeep',
+        pillClass: 'bg-emeraldBrand/12 text-emeraldDeep border-emeraldBrand/25',
+        description: 'Corroborates technical skills against verified roles, internships, and academic background so claims stay grounded.',
+        whatWeCheck: [
+          'Alignment between listed technical skills and verified work/academic history',
+          'Highlights core hands-on stack competencies over generic keyword stuffing',
+          'Keeps recruiter skill tags crisp and easy to scan',
+        ],
+        onSignedResume: 'Renders curated Technical Skills tags paired with verified role and location context.',
+      },
+    };
+
+    // Candidate journey stage configurations
+    const JOURNEY_STAGES = {
+      submitted: {
+        pct: '34%',
+        caption: 'STAGE 1 OF 3 · SUBMITTED — AWAITING 4-POINT CHECKS',
+        title: 'Stage 1: Resume & Credential Details Submitted',
+        summary: 'Your resume and background details are logged in Naineet with a tracking reference. Your shareable profile remains in draft until all 4 verification checks complete.',
+        timestamp: 'Submitted: Nov 16, 2026 · 09:14 IST',
+        linkPreview: 'naineet.in/v/ananya-deshmukh-8492 (Unlocks at Stage 3 · Verified)',
+        linkBadgeClass: 'bg-indigoBrand/10 text-indigoDeep',
+      },
+      under_review: {
+        pct: '68%',
+        caption: 'STAGE 2 OF 3 · UNDER REVIEW — VERIFYING RECORDS',
+        title: 'Stage 2: 4-Point Verification In Progress',
+        summary: 'Naineet is reviewing identity, academic details, work experience, and skills. You can track each check in real time before your digital signature is minted.',
+        timestamp: 'Review Active: Nov 17, 2026 · 14:40 IST (3 of 4 checks cleared)',
+        linkPreview: 'naineet.in/v/ananya-deshmukh-8492 (Signature Pending)',
+        linkBadgeClass: 'bg-amberBrand/15 text-amberDeep',
+      },
+      verified: {
+        pct: '100%',
+        caption: 'STAGE 3 OF 3 · VERIFIED — DIGITALLY SIGNED & SHAREABLE',
+        title: 'Stage 3: Digitally Signed Resume & Shareable Link Active',
+        summary: 'All 4 checks passed. Naineet issued your digitally signed resume record with Reference ID, Verification Date, Validity Status, and a single link ready to share with recruiters.',
+        timestamp: 'Verified & Signed: Nov 18, 2026 · 11:05 IST',
+        linkPreview: 'https://naineet.in/v/ananya-deshmukh-8492',
+        linkBadgeClass: 'bg-emeraldBrand/15 text-emeraldDeep',
+      },
+    };
+
+    // Recruiter Insights candidate profiles (all 8 required credential fields)
+    const RECRUITER_PROFILES = {
+      ananya: {
+        name: 'Ananya Deshmukh',
+        refId: 'NNT-2026-8492',
+        track: 'backend',
+        fields: [
+          { label: 'Degree', value: 'B.Tech in Computer Science', meta: 'Verified Honours Track', group: 'backend' },
+          { label: 'Institution', value: 'College of Engineering, Pune', meta: 'Academic Record Confirmed', group: 'data' },
+          { label: 'Graduation Year', value: '2024', meta: 'Completed June 2024', group: 'backend' },
+          { label: 'Technical Skills', value: 'Go · PostgreSQL · Kafka · Redis', meta: '4 Core Skills Corroborated', group: 'backend' },
+          { label: 'Internships', value: 'Backend Intern · RazorpayX', meta: '6 Months · Jan–Jun 2024', group: 'backend' },
+          { label: 'Work History', value: 'Senior Backend Eng · FinLedger', meta: '2+ Years · Jul 2024–Present', group: 'backend' },
+          { label: 'Location', value: 'Pune, India', meta: 'Hybrid / Remote Ready', group: 'frontend' },
+          { label: 'Availability', value: '30 Days Notice', meta: 'Verified Active Status', group: 'data' },
+        ],
+      },
+      rohan: {
+        name: 'Rohan Kulkarni',
+        refId: 'NNT-2026-5520',
+        track: 'frontend',
+        fields: [
+          { label: 'Degree', value: 'MCA in Software Systems', meta: 'Verified Postgrad Degree', group: 'frontend' },
+          { label: 'Institution', value: 'PES University, Bengaluru', meta: 'Academic Record Confirmed', group: 'data' },
+          { label: 'Graduation Year', value: '2023', meta: 'Completed May 2023', group: 'frontend' },
+          { label: 'Technical Skills', value: 'TypeScript · React · Next.js · Node', meta: 'Full-Stack & UI Verified', group: 'frontend' },
+          { label: 'Internships', value: 'Frontend Eng Intern · CloudScale', meta: '4 Months · Jan–Apr 2023', group: 'frontend' },
+          { label: 'Work History', value: 'Full-Stack Engineer · PayMesh', meta: '3 Years · Jun 2023–Present', group: 'frontend' },
+          { label: 'Location', value: 'Bengaluru, India', meta: 'On-site / Hybrid Bengaluru', group: 'frontend' },
+          { label: 'Availability', value: '15 Days Notice', meta: 'Open to Immediate Interviews', group: 'data' },
+        ],
+      },
+      kavya: {
+        name: 'Kavya Menon',
+        refId: 'NNT-2026-6184',
+        track: 'data',
+        fields: [
+          { label: 'Degree', value: 'B.Tech in Data Science', meta: 'Verified Engineering Degree', group: 'data' },
+          { label: 'Institution', value: 'Amrita Vishwa Vidyapeetham', meta: 'Academic Record Confirmed', group: 'data' },
+          { label: 'Graduation Year', value: '2024', meta: 'Completed May 2024', group: 'data' },
+          { label: 'Technical Skills', value: 'Python · SQL · dbt · Snowflake · AWS', meta: 'Data & Cloud Verified', group: 'data' },
+          { label: 'Internships', value: 'Data Analyst Intern · MetricGrid', meta: '6 Months · Jan–Jun 2024', group: 'data' },
+          { label: 'Work History', value: 'Analytics Engineer · FinLedger', meta: '2+ Years · Jul 2024–Present', group: 'backend' },
+          { label: 'Location', value: 'Hyderabad / Remote, India', meta: 'Pan-India Eligible', group: 'frontend' },
+          { label: 'Availability', value: 'Immediate / 2 Weeks', meta: 'Verified Active Status', group: 'data' },
+        ],
+      },
+    };
+
+    let activeHeroRecord = CREDENTIALS['NNT-2026-8492'];
+    let activeRecruiterKey = 'ananya';
+    let activeSkillFilter = 'all';
+
+    // Motion intensity toggle
+    function toggleMotionMode() {
+      const html = document.documentElement;
+      const isReduced = html.classList.toggle('reduced-motion');
+      const btn = document.getElementById('motionToggleBtn');
+      const dot = document.getElementById('motionDot');
+      const label = document.getElementById('motionLabel');
+
+      btn.setAttribute('aria-pressed', String(isReduced));
+      if (isReduced) {
+        dot.className = 'w-2 h-2 rounded-full bg-amberBrand';
+        label.textContent = 'Motion: Calm';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emeraldBrand';
+        label.textContent = 'Motion: Full';
+      }
+    }
+
+    // Clipboard helper with execCommand fallback for iframes
+    function copyTextWithFeedback(text, btnEl) {
+      const original = btnEl.textContent;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btnEl.textContent = 'Copied ✓';
+      } catch (e) {
+        btnEl.textContent = 'Copy Ready';
+      }
+      setTimeout(() => {
+        btnEl.textContent = original;
+      }, 1700);
+    }
+
+    // Render Hero Signed Resume Preview Card
+    function renderHeroSignedCard(record) {
+      activeHeroRecord = record;
+      const isVerified = record.status === 'VERIFIED';
+
+      document.getElementById('heroCardBadge').textContent = isVerified
+        ? 'VERIFIED · VALID SIGNATURE'
+        : 'UNDER REVIEW · SIGNATURE PENDING';
+      document.getElementById('heroCardBadge').className = isVerified
+        ? 'text-xs font-bold tracking-wide text-emerald-300'
+        : 'text-xs font-bold tracking-wide text-amber-300';
+
+      document.getElementById('heroCardName').textContent = record.name;
+      document.getElementById('heroCardRole').textContent = record.role;
+      document.getElementById('heroCardRef').textContent = record.refId;
+      document.getElementById('heroCardDate').textContent = record.verifiedDate;
+      document.getElementById('heroCardCode').textContent = record.shortCode;
+      document.getElementById('heroCardSig').textContent = record.signature;
+      document.getElementById('heroCardLink').textContent = `https://naineet.in/v/${record.slug}`;
+
+      const pill = document.getElementById('heroCardValidityPill');
+      if (isVerified) {
+        pill.textContent = record.validity;
+        pill.className = 'px-2.5 py-1 rounded-full font-mono text-[11px] font-bold bg-emeraldBrand/12 text-emeraldDeep border border-emeraldBrand/25 shrink-0';
+      } else {
+        pill.textContent = record.validity;
+        pill.className = 'px-2.5 py-1 rounded-full font-mono text-[11px] font-bold bg-amberBrand/15 text-amberDeep border border-amberBrand/35 shrink-0';
+      }
+
+      const highlightsEl = document.getElementById('heroCardHighlights');
+      highlightsEl.innerHTML = record.highlights
+        .map((line) => {
+          const icon = isVerified
+            ? '<span class="text-emeraldBrand font-bold">✓</span>'
+            : '<span class="text-amberBrand font-bold">◔</span>';
+          return `<li class="flex items-center gap-2">${icon}<span>${line}</span></li>`;
+        })
+        .join('');
+
+      const body = document.getElementById('heroSignedCardBody');
+      body.classList.remove('tab-animate');
+      void body.offsetWidth;
+      body.classList.add('tab-animate');
+    }
+
+    // Resolve lookup query (Reference ID, Short Code, or URL)
+    function findCredential(rawQuery) {
+      const trimmed = (rawQuery || '').trim();
+      if (!trimmed) return { state: 'empty' };
+
+      const upper = trimmed.toUpperCase();
+      if (CREDENTIALS[upper]) {
+        return { state: 'found', record: CREDENTIALS[upper] };
+      }
+
+      const urlMatch = trimmed.toLowerCase().match(/naineet\.in\/v\/([a-z0-9-]+)/);
+      if (urlMatch) {
+        const slugUpper = urlMatch[1].toUpperCase();
+        if (CREDENTIALS[slugUpper]) {
+          return { state: 'found', record: CREDENTIALS[slugUpper] };
+        }
+        const bySlug = Object.values(CREDENTIALS).find((item) => item.slug === urlMatch[1]);
+        if (bySlug) {
+          return { state: 'found', record: bySlug };
+        }
+      }
+
+      return { state: 'not_found', query: trimmed };
+    }
+
+    function loadHeroRecord(idOrCode) {
+      document.getElementById('heroQuickLookupInput').value = idOrCode;
+      const res = findCredential(idOrCode);
+      if (res.state === 'found') {
+        renderHeroSignedCard(res.record);
+      }
+      lookupFromConsole(idOrCode);
+    }
+
+    document.getElementById('heroQuickLookupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = document.getElementById('heroQuickLookupInput').value;
+      const res = findCredential(val);
+      if (res.state === 'found') {
+        renderHeroSignedCard(res.record);
+      }
+      renderConsoleLookupResult(val);
+    });
+
+    // Resume Drop Zone & Animated 4-Point Scan Simulator
+    function focusDropZone() {
+      const area = document.getElementById('dropZoneArea');
+      area.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      area.focus();
+    }
+
+    function triggerResumeFilePicker() {
+      document.getElementById('resumeFileInput').click();
+    }
+
+    const dropArea = document.getElementById('dropZoneArea');
+    const fileInput = document.getElementById('resumeFileInput');
+
+    dropArea.addEventListener('click', () => triggerResumeFilePicker());
+    dropArea.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerResumeFilePicker();
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      dropArea.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropArea.classList.add('border-indigoBrand', 'bg-indigoBrand/[0.06]', 'shadow-glowIndigo');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      dropArea.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('border-indigoBrand', 'bg-indigoBrand/[0.06]', 'shadow-glowIndigo');
+      });
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) {
+        runSampleVerificationScan(files[0].name);
+      } else {
+        runSampleVerificationScan('Uploaded_Candidate_Resume.pdf');
+      }
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length > 0) {
+        runSampleVerificationScan(fileInput.files[0].name);
+      }
+    });
+
+    let scanTimerId = null;
+
+    function runSampleVerificationScan(fileName) {
+      if (scanTimerId) clearInterval(scanTimerId);
+
+      const bar = document.getElementById('scanProgressBar');
+      const pctLabel = document.getElementById('scanPercentLabel');
+      const statusLabel = document.getElementById('scanStatusLabel');
+      document.getElementById('dropZoneTitle').innerHTML =
+        `Scanning <span class="font-mono text-sm text-indigoDeep font-bold">${fileName}</span>`;
+
+      const steps = [
+        { pct: 25, idx: 1, text: `Checking 1/4 Identity on ${fileName}...` },
+        { pct: 50, idx: 2, text: `Checking 2/4 Academic Details on ${fileName}...` },
+        { pct: 75, idx: 3, text: `Checking 3/4 Work Experience on ${fileName}...` },
+        { pct: 100, idx: 4, text: `Verified & Signed — Ready on naineet.in (${fileName})` },
+      ];
+
+      // Reset step pills to scanning state
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`scanStep-${i}`);
+        el.className = 'px-2.5 py-1.5 rounded-lg bg-indigoBrand/10 border border-indigoBrand/20 text-indigoDeep font-semibold flex items-center justify-between';
+        el.lastElementChild.textContent = '…';
+      }
+
+      bar.style.width = '12%';
+      pctLabel.textContent = '12%';
+
+      let stepIndex = 0;
+      scanTimerId = setInterval(() => {
+        const current = steps[stepIndex];
+        bar.style.width = `${current.pct}%`;
+        pctLabel.textContent = `${current.pct}%`;
+        statusLabel.innerHTML = `<span class="w-2 h-2 rounded-full ${current.pct === 100 ? 'bg-emeraldBrand' : 'bg-amberBrand animate-ping'}"></span><span>${current.text}</span>`;
+
+        const stepEl = document.getElementById(`scanStep-${current.idx}`);
+        stepEl.className = 'px-2.5 py-1.5 rounded-lg bg-emeraldBrand/12 border border-emeraldBrand/30 text-emeraldDeep font-semibold flex items-center justify-between';
+        stepEl.lastElementChild.textContent = '✓';
+
+        stepIndex++;
+        if (stepIndex >= steps.length) {
+          clearInterval(scanTimerId);
+          renderHeroSignedCard(CREDENTIALS['NNT-2026-8492']);
+        }
+      }, 420);
+    }
+
+    // 4-Point Verification interactive switcher
+    function setActivePillar(key) {
+      const p = PILLARS[key];
+      if (!p) return;
+
+      document.querySelectorAll('.pillar-tab').forEach((tab) => {
+        const selected = tab.getAttribute('data-pillar-tab') === key;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.className = selected
+          ? 'pillar-tab group p-4 rounded-2xl border-2 border-indigoBrand bg-gradient-to-br from-indigoBrand/10 to-violetBrand/5 text-left shadow-saasHover transition-all duration-200 cursor-pointer'
+          : 'pillar-tab group p-4 rounded-2xl border border-slate-200 bg-saasCanvas hover:border-violetBrand/50 text-left hover:shadow-saas transition-all duration-200 cursor-pointer';
+      });
+
+      const showcase = document.getElementById('pillarShowcaseCard');
+      showcase.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-xs font-bold ${p.accentClass}">${p.step}</div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-saasInk">${p.title}</h3>
+            <p class="text-sm sm:text-base text-saasMuted leading-relaxed">${p.description}</p>
+            <ul class="space-y-2 pt-2">
+              ${p.whatWeCheck.map((item) => `
+                <li class="flex items-start gap-2.5 text-sm text-saasInk">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emeraldBrand/15 text-emeraldDeep font-bold text-xs flex items-center justify-center shrink-0">✓</span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-saasSurface border border-slate-200/90 p-5 space-y-3 shadow-sm">
+            <span class="inline-block px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold border ${p.pillClass}">
+              SIGNED RECORD OUTPUT
+            </span>
+            <p class="text-sm text-saasInk font-medium leading-relaxed">${p.onSignedResume}</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-saasSubtle">
+              <span>naineet.in/v/</span>
+              <span class="text-emeraldDeep font-bold">VERIFIED</span>
+            </div>
+          </div>
+        </div>
+      `;
+      showcase.classList.remove('tab-animate');
+      void showcase.offsetWidth;
+      showcase.classList.add('tab-animate');
+    }
+
+    // Instant Verification Lookup Console renderer
+    function renderConsoleLookupResult(rawQuery) {
+      const container = document.getElementById('consoleLookupResult');
+      const outcome = findCredential(rawQuery);
+
+      if (outcome.state === 'empty') {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-amberBrand/10 border border-amberBrand/30 text-xs sm:text-sm font-mono text-amberDeep">
+            Enter a verification number (NNT-2026-8492), short code (VRF-4091), or shareable naineet.in/v/ link.
+          </div>
+        `;
+        return;
+      }
+
+      if (outcome.state === 'not_found') {
+        container.innerHTML = `
+          <div class="p-5 rounded-2xl bg-rose-50/90 border border-rose-200 space-y-2 tab-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold text-rose-700">
+              <span>STATUS: RECORD NOT FOUND</span>
+              <span>INPUT: ${outcome.query}</span>
+            </div>
+            <p class="text-sm text-rose-900">
+              No verified or pending credential matched <span class="font-mono font-semibold">${outcome.query}</span>. Try <span class="font-mono font-bold">NNT-2026-8492</span>, <span class="font-mono font-bold">VRF-4091</span>, or <span class="font-mono font-bold">NNT-2026-7710</span>.
             </p>
+          </div>
+        `;
+        return;
+      }
+
+      const r = outcome.record;
+      const isVerified = r.status === 'VERIFIED';
+      const cardAccent = isVerified
+        ? 'bg-gradient-to-br from-emeraldBrand/[0.06] via-saasSurface to-indigoBrand/[0.05] border-emeraldBrand/35'
+        : 'bg-gradient-to-br from-amberBrand/[0.08] via-saasSurface to-violetBrand/[0.05] border-amberBrand/40';
+
+      container.innerHTML = `
+        <div class="rounded-2xl border-2 ${cardAccent} p-5 sm:p-6 space-y-5 tab-animate">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full font-mono text-xs font-bold ${isVerified ? 'bg-emeraldBrand text-white' : 'bg-amberBrand text-white'}">
+                  ${isVerified ? 'VERIFIED CREDENTIAL' : 'UNDER REVIEW'}
+                </span>
+                <span class="font-mono text-xs font-bold text-indigoDeep">${r.checksBadge}</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-saasInk mt-2">${r.name}</h3>
+              <p class="text-sm text-saasMuted">${r.role}</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 font-mono text-xs tabular-nums">
+              <div class="px-3 py-2 rounded-xl bg-saasSurface border border-slate-200">
+                <div class="text-[10px] text-saasSubtle">REFERENCE ID</div>
+                <div class="font-bold text-saasInk mt-0.5">${r.refId}</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-saasSurface border border-slate-200">
+                <div class="text-[10px] text-saasSubtle">SHORT CODE</div>
+                <div class="font-bold text-violetBrand mt-0.5">${r.shortCode}</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-saasSurface border border-slate-200">
+                <div class="text-[10px] text-saasSubtle">VERIFIED DATE</div>
+                <div class="font-bold text-saasInk mt-0.5">${r.verifiedDate}</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-saasSurface border border-slate-200">
+                <div class="text-[10px] text-saasSubtle">VALIDITY STATUS</div>
+                <div class="font-bold ${isVerified ? 'text-emeraldDeep' : 'text-amberDeep'} mt-0.5">${r.validity}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <ul class="lg:col-span-7 space-y-1.5 text-sm text-saasInk">
+              ${r.highlights.map((h) => `
+                <li class="flex items-center gap-2">
+                  <span class="font-bold ${isVerified ? 'text-emeraldBrand' : 'text-amberBrand'}">${isVerified ? '✓' : '•'}</span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="lg:col-span-5 rounded-xl bg-saasSurface border border-slate-200 p-3.5 space-y-2">
+              <div class="text-[11px] font-semibold text-saasSubtle">Shareable Profile Link</div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs text-indigoDeep font-semibold truncate flex-1">https://naineet.in/v/${r.slug}</span>
+                <button
+                  type="button"
+                  onclick="copyTextWithFeedback('https://naineet.in/v/${r.slug}', this)"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-indigoBrand hover:bg-indigoDeep transition-colors cursor-pointer shrink-0"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
+      `;
+    }
 
-        <div class="footer-links">
+    function lookupFromConsole(query) {
+      document.getElementById('consoleLookupInput').value = query;
+      renderConsoleLookupResult(query);
+      const res = findCredential(query);
+      if (res.state === 'found') {
+        renderHeroSignedCard(res.record);
+      }
+    }
 
-            <div class="footer-column">
-                <strong>For Candidates</strong>
-                <a href="#candidates">Candidate Benefits</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#track">Track Resume</a>
-            </div>
-
-            <div class="footer-column">
-                <strong>For Recruiters</strong>
-                <a href="#recruiters">Recruiter Benefits</a>
-                <a href="#why-naineet">Why Naineet</a>
-                <a href="#faq">FAQs</a>
-            </div>
-
-            <div class="footer-column">
-                <strong>Company</strong>
-                <a href="https://naineet.in/">Naineet Website</a>
-                <a href="https://naineet.in/">Contact Naineet</a>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="container footer-bottom">
-        <span>© <span id="currentYear"></span> Naineet. All rights reserved.</span>
-        <span>Verification does not guarantee employment.</span>
-    </div>
-
-</footer>
-
-<script>
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function () {
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-    );
-
-    menuToggle.textContent = isOpen ? "×" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "☰";
+    document.getElementById('consoleLookupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = document.getElementById('consoleLookupInput').value;
+      renderConsoleLookupResult(val);
+      const res = findCredential(val);
+      if (res.state === 'found') {
+        renderHeroSignedCard(res.record);
+      }
     });
-});
 
+    // Candidate Journey stage switcher
+    function setJourneyStage(stageKey) {
+      const info = JOURNEY_STAGES[stageKey];
+      if (!info) return;
 
-/* =====================================
-   FAQ ACCORDION
-===================================== */
+      document.querySelectorAll('.journey-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-journey-btn') === stageKey;
+        btn.className = active
+          ? 'journey-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigoBrand to-violetBrand text-white shadow-sm transition-all cursor-pointer'
+          : 'journey-btn px-4 py-2 rounded-xl text-xs font-bold text-saasMuted hover:text-saasInk transition-all cursor-pointer';
+      });
 
-document.querySelectorAll(".faq-question").forEach(function (button) {
-    button.addEventListener("click", function () {
-        const currentItem = button.closest(".faq-item");
-        const wasOpen = currentItem.classList.contains("open");
+      document.getElementById('journeyProgressBar').style.width = info.pct;
+      document.getElementById('journeyProgressPct').textContent = info.pct;
+      document.getElementById('journeyProgressCaption').textContent = info.caption;
 
-        document.querySelectorAll(".faq-item").forEach(function (item) {
-            item.classList.remove("open");
-
-            const itemButton = item.querySelector(".faq-question");
-            itemButton.setAttribute("aria-expanded", "false");
-        });
-
-        if (!wasOpen) {
-            currentItem.classList.add("open");
-            button.setAttribute("aria-expanded", "true");
+      const order = ['submitted', 'under_review', 'verified'];
+      const currentIdx = order.indexOf(stageKey);
+      order.forEach((s, idx) => {
+        const card = document.getElementById(`journeyStep-${s}`);
+        const badge = document.getElementById(`journeyBadge-${s}`);
+        if (idx < currentIdx) {
+          card.className = 'text-left p-4 rounded-xl bg-saasSurface border border-emeraldBrand/40 transition-all cursor-pointer';
+          badge.className = 'px-2 py-0.5 rounded bg-emeraldBrand/12 text-emeraldDeep font-semibold';
+          badge.textContent = 'Completed';
+        } else if (idx === currentIdx) {
+          card.className = 'text-left p-4 rounded-xl bg-saasSurface border-2 border-indigoBrand shadow-sm transition-all cursor-pointer';
+          badge.className = 'px-2 py-0.5 rounded bg-indigoBrand text-white font-semibold';
+          badge.textContent = 'Current';
+        } else {
+          card.className = 'text-left p-4 rounded-xl bg-saasSurface/70 border border-slate-200 opacity-75 transition-all cursor-pointer';
+          badge.className = 'px-2 py-0.5 rounded bg-slate-200 text-saasMuted font-semibold';
+          badge.textContent = 'Upcoming';
         }
-    });
-});
+      });
 
+      const panel = document.getElementById('journeyStagePanel');
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 space-y-2">
+            <div class="font-mono text-xs font-semibold text-saasSubtle tabular-nums">${info.timestamp}</div>
+            <h3 class="text-lg sm:text-xl font-bold text-saasInk">${info.title}</h3>
+            <p class="text-sm text-saasMuted leading-relaxed">${info.summary}</p>
+          </div>
+          <div class="lg:col-span-5 rounded-xl bg-saasCanvas border border-slate-200 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-saasInk">Shareable Profile Status</span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold ${info.linkBadgeClass}">
+                ${stageKey === 'verified' ? 'LIVE LINK' : 'STAGED'}
+              </span>
+            </div>
+            <div class="font-mono text-xs text-indigoDeep break-all bg-saasSurface px-3 py-2 rounded-lg border border-slate-200/80">
+              ${info.linkPreview}
+            </div>
+          </div>
+        </div>
+      `;
+      panel.classList.remove('tab-animate');
+      void panel.offsetWidth;
+      panel.classList.add('tab-animate');
+    }
 
-/* =====================================
-   SCROLL REVEAL ANIMATIONS
-===================================== */
+    // Recruiter Insights candidate & skill filter logic
+    function selectRecruiterCandidate(candKey) {
+      activeRecruiterKey = candKey;
+      document.querySelectorAll('.rec-cand-btn').forEach((btn) => {
+        const selected = btn.getAttribute('data-recruiter-cand') === candKey;
+        btn.className = selected
+          ? 'rec-cand-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigoBrand text-white shadow-xs transition-all cursor-pointer'
+          : 'rec-cand-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-saasSurface text-saasMuted border border-slate-200 hover:text-saasInk transition-all cursor-pointer';
+      });
+      renderRecruiterInsightsGrid();
+    }
 
-if ("IntersectionObserver" in window) {
+    function setSkillFilter(filterKey) {
+      activeSkillFilter = filterKey;
+      document.querySelectorAll('.skill-chip').forEach((chip) => {
+        const active = chip.getAttribute('data-skill-filter') === filterKey;
+        chip.className = active
+          ? 'skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasInk text-white transition-colors cursor-pointer'
+          : 'skill-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-saasSurface text-saasMuted border border-slate-200 hover:border-indigoBrand/40 transition-colors cursor-pointer';
+      });
+      renderRecruiterInsightsGrid();
+    }
+
+    function renderRecruiterInsightsGrid() {
+      const profile = RECRUITER_PROFILES[activeRecruiterKey];
+      const grid = document.getElementById('recruiterInsightsGrid');
+
+      grid.innerHTML = profile.fields
+        .map((field) => {
+          const isMatched = activeSkillFilter === 'all' || field.group === activeSkillFilter;
+          const highlightStyle = isMatched
+            ? 'bg-saasSurface border-slate-200/90 hover:border-indigoBrand/40 hover:shadow-saas opacity-100'
+            : 'bg-saasCanvas/70 border-slate-200/60 opacity-45';
+
+          return `
+            <div class="rounded-2xl border p-4 transition-all duration-200 ${highlightStyle}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-indigoBrand">${field.label}</span>
+                <span class="text-[11px] font-mono text-emeraldDeep font-semibold">✓ Verified</span>
+              </div>
+              <div class="font-bold text-saasInk text-sm sm:text-base mt-2">${field.value}</div>
+              <div class="text-xs text-saasMuted mt-1">${field.meta}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.classList.remove('tab-animate');
+      void grid.offsetWidth;
+      grid.classList.add('tab-animate');
+    }
+
+    function copyRecruiterSummary(btnEl) {
+      const p = RECRUITER_PROFILES[activeRecruiterKey];
+      const lines = [
+        `Candidate: ${p.name} (${p.refId})`,
+        ...p.fields.map((f) => `- ${f.label}: ${f.value} (${f.meta})`),
+      ].join('\n');
+      copyTextWithFeedback(lines, btnEl);
+    }
+
+    // FAQ accordion toggle
+    function toggleFaq(btnEl) {
+      const expanded = btnEl.getAttribute('aria-expanded') === 'true';
+      const panel = btnEl.nextElementSibling;
+      const icon = btnEl.querySelector('.faq-icon');
+
+      btnEl.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) {
+        panel.classList.add('hidden');
+        icon.textContent = '+';
+      } else {
+        panel.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    // Scroll reveal observer for smooth section choreography
     const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
     );
 
-    document.querySelectorAll(".reveal").forEach(function (element) {
-        revealObserver.observe(element);
-    });
-} else {
-    document.querySelectorAll(".reveal").forEach(function (element) {
-        element.classList.add("visible");
-    });
-}
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObserver.observe(el));
 
-
-/* =====================================
-   RESUME TRACKING
-===================================== */
-
-/*
- * Example API mapping supplied for:
- * NTV-2026-0002 -> zjmm6bb
- *
- * Add additional verification IDs and their real short codes here,
- * or connect a backend endpoint that resolves verification IDs.
- */
-
-const VERIFICATION_CODES = {
-    "NTV-2026-0002": "zjmm6bb"
-};
-
-/*
- * Change this path if your candidate profile is located somewhere
- * other than index.html.
- *
- * Example:
- * const PROFILE_PAGE = "/candidate/index.html";
- */
-
-const PROFILE_PAGE = "index.html";
-
-const trackingForm = document.getElementById("trackingForm");
-const trackingInput = document.getElementById("verificationReference");
-const trackingMessage = document.getElementById("trackingMessage");
-
-function showTrackingMessage(message, type) {
-    trackingMessage.textContent = message;
-    trackingMessage.className = "form-message " + type;
-}
-
-trackingForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const verificationId = trackingInput.value.trim().toUpperCase();
-
-    if (!verificationId) {
-        showTrackingMessage(
-            "Please enter your verification reference.",
-            "error"
-        );
-
-        trackingInput.focus();
-        return;
-    }
-
-    /*
-     * This checks the sample mapping available in the frontend.
-     * Do not treat a client-side mapping as authentication.
-     */
-
-    const shortCode = VERIFICATION_CODES[verificationId];
-
-    if (!shortCode) {
-        showTrackingMessage(
-            "This verification ID is not configured on this page. " +
-            "Please check the reference or connect the ID lookup API.",
-            "error"
-        );
-
-        return;
-    }
-
-    showTrackingMessage(
-        "Opening the candidate verification profile...",
-        "info"
-    );
-
-    /*
-     * Send both the verification ID and its short code to the profile.
-     * The profile page should validate the record using the API.
-     */
-
-    const destination = new URL(PROFILE_PAGE, window.location.href);
-
-    if (destination.hostname === "127.0.0.1") {
-        destination.hostname = "localhost";
-    }
-
-    destination.searchParams.set("id", verificationId);
-    destination.searchParams.set("code", shortCode);
-
-    window.location.href = destination.href;
-});
-
-
-/* =====================================
-   FOOTER YEAR
-===================================== */
-
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
-</script>
-
+    // Initialize defaults on page load
+    renderHeroSignedCard(CREDENTIALS['NNT-2026-8492']);
+    setActivePillar('identity');
+    renderConsoleLookupResult('NNT-2026-8492');
+    setJourneyStage('verified');
+    renderRecruiterInsightsGrid();
+  </script>
 </body>
 </html>
